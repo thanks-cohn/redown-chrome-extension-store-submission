@@ -112,7 +112,8 @@ test('provider heading uses the approved capitalization', async () => {
 test('provider card stays clean and native authorization confirmation gates only Google consent', async () => {
   const html = await src('shelf.html');
   const drive = html.match(/<article[^>]*id="drive-card">[\s\S]*?<\/article>/)[0];
-  assert.doesNotMatch(drive, /drive-disclosure|application-specific Google Drive storage|Let's get connected/);
+  assert.doesNotMatch(drive, /drive-disclosure|application-specific Google Drive storage/);
+  assert.equal(JSON.parse(await src('provider-messages.json')).google.disconnected, "Let's get connected!");
   assert.match(drive, /id="connect" type="button">Connect<\/button>/);
   assert.match(drive, /id="drive-allowance" type="button" hidden>Enable allowance recovery<\/button>/);
   const script = await src('shelf.mjs');
