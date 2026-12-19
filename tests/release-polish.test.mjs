@@ -63,9 +63,10 @@ test('shelf hides diagnostic status, while actionable errors remain visible', as
   assert.equal(el('lab-license-check').textContent,'Contact Support');
 });
 
-test('Settings has no QA panel or heading dot; diagnostics are a separate extension page', async () => {
+test('Settings has a mouse cue, no QA panel or heading dot; diagnostics are a separate extension page', async () => {
   const html = await src('shelf.html');
-  assert.match(html, /<h2>Settings<\/h2>\s*<div class="settings-stack">\s*<article class="setting-card destinations" id="menu-choices">/);
+  assert.match(html, /<div class="shortcut-hint mouse-hint">\s*<span class="mouse-hint-icon" aria-hidden="true"><span><\/span><\/span>\s*<h2>Settings<\/h2>\s*<\/div>\s*<div class="settings-stack">\s*<article class="setting-card destinations" id="menu-choices">/);
+  assert.match(await src('shelf.css'), /\.mouse-hint-icon::before \{[^}]*right:0; width:50%/);
   assert.doesNotMatch(html, /Private test enrollment|qa-diagnostics|premium-enroll|premium-leave|installation-id|premium-status|premium-diagnostic/);
   const diagnostics = await src('qa-diagnostics.html');
   assert.match(diagnostics, /src="qa-diagnostics.mjs"/);
