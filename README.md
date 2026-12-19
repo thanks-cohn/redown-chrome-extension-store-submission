@@ -1,8 +1,8 @@
-# ReDown Mini 0.1.18.43 · BLOCKED for submission
+# ReDown Mini 0.1.18.45 · Store candidate
 
-Use only **dist/ReDown-0.1.18.43-store.zip** for Chrome Web Store upload. Packaging removes the top-level manifest key from that archive alone. The development ZIP, unpacked directories and build receipt retain the development identity. SHA256SUMS covers the Store ZIP. Installed Chrome and connected-service qualification remain pending.
+Use **dist/ReDown-0.1.18.45-store.zip** for Store item `neghnokjlfnhcmhphbomgfpndfdefekc`. Packaging removes the development key and applies the Store version, Google client, extension ID and replacement OneDrive client. The development runtime and receipt remain at 0.1.18.43. SHA256SUMS covers the Store ZIP.
 
-Before release, compare the dashboard ID with `ajppphdiamdobknpamcheohmdbdbeoal`. Google requires the manifest OAuth client to be registered for the Store ID. Register `https://<store-id>.chromiumapp.org/dropbox` and `https://<store-id>.chromiumapp.org/onedrive` with the respective providers. OneDrive also explicitly requires the development ID in onedrive.mjs and shows it in shelf.mjs. A different ID requires a code change before OneDrive can connect. Licensing uses the redown-unlimited audience and installation keys. Check Supabase origin rules for `chrome-extension://<store-id>` and test activation and recovery in a fresh Store profile. Different IDs have separate local storage.
+Installed Chrome qualification remains pending. Test Google Drive, Dropbox and OneDrive with the assigned Store ID. Test personal and organizational Microsoft accounts separately. Existing OneDrive rdata.json files created by the previous client may fail the creator check. Preserve existing files and verify upgrade behavior before rollout.
 
 The original runtime came from thanks-cohn/Click2Cloud at 42f52b11c94b446944cede9ba19548e25a5efbca. Additional tests come from 11c9e056fdf04a42a9a5c0a32e3ed56bec0c0157. The main-v2 receipt lists each runtime digest. Node 24.22.3 and Python 3.12.14 build without external packages or Git. Run from here.
 

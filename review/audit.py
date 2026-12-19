@@ -17,8 +17,14 @@ with ZipFile(root/'dist'/filename) as archive:
     development = json.loads((root/'extension/manifest.json').read_bytes())
     key = sha256(base64.b64decode(development.pop('key'))).hexdigest()[:32]
     extension_id = key.translate(str.maketrans('0123456789abcdef', 'abcdefghijklmnop'))
+    development['version'] = '0.1.18.45'
+    development['oauth2']['client_id'] = '763628402500-27h3tmrh0mkb0vdb7cl6ch1fqpj9efgc.apps.googleusercontent.com'
+    onedrive = archive.read('onedrive.mjs')
+    if (b"d4af4281-841f-4fde-93a5-39aab8396d14" not in onedrive
+            or b"neghnokjlfnhcmhphbomgfpndfdefekc" not in onedrive):
+        raise ValueError('Wrong OneDrive Store identity')
     if 'key' in manifest or manifest != development:
-        raise ValueError('Store manifest must omit only the development key')
+        raise ValueError('Unexpected Store manifest')
     if extension_id != 'ajppphdiamdobknpamcheohmdbdbeoal' or manifest['manifest_version'] != 3:
         raise ValueError('Identity or manifest version')
     if set(manifest['oauth2']['scopes']) != {'https://www.googleapis.com/auth/drive.'+s for s in ('file','appdata')}:

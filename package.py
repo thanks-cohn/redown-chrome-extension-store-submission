@@ -14,6 +14,30 @@ def digest(content):
     return sha256(content).hexdigest()
 
 
+STORE_VERSION = "0.1.18.45"
+STORE_GOOGLE = "763628402500-27h3tmrh0mkb0vdb7cl6ch1fqpj9efgc.apps.googleusercontent.com"
+STORE_CLIENT = b"d4af4281-841f-4fde-93a5-39aab8396d14"
+STORE_ID = b"neghnokjlfnhcmhphbomgfpndfdefekc"
+
+
+def store_member(name, data):
+    if name == "manifest.json":
+        manifest = json.loads(data)
+        del manifest["key"]
+        manifest["version"] = STORE_VERSION
+        manifest["oauth2"]["client_id"] = STORE_GOOGLE
+        return (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
+    if name in ("onedrive.mjs", "shelf.mjs", "observation.html"):
+        replacements = [(b"ajppphdiamdobknpamcheohmdbdbeoal", STORE_ID)]
+        if name == "onedrive.mjs":
+            replacements.append((b"a8e034a8-6462-4022-b3f3-a79ffb6b1b84", STORE_CLIENT))
+        for original, replacement in replacements:
+            if data.count(original) != 1:
+                raise ValueError("Unexpected OneDrive configuration in " + name)
+            data = data.replace(original, replacement)
+    return data
+
+
 def package(store=False):
     receipt = json.loads((DIST / "build-receipt.json").read_bytes())
     members = receipt["members"]
@@ -25,7 +49,7 @@ def package(store=False):
         raise ValueError("Unexpected or missing member")
     target = DIST / ("redown-mini-" + receipt["version"] + "-unpacked.zip")
     if store:
-        target = DIST / f"ReDown-{receipt['version']}-store.zip"
+        target = DIST / f"ReDown-{STORE_VERSION}-store.zip"
     with NamedTemporaryFile(dir=DIST, delete=False) as handle:
         stage = Path(handle.name)
     try:
@@ -38,10 +62,8 @@ def package(store=False):
                 data = path.read_bytes()
                 if len(data) != row["bytes"] or digest(data) != row["sha256"]:
                     raise ValueError("Build receipt differs: " + name)
-                if store and name == "manifest.json":
-                    manifest = json.loads(data)
-                    del manifest["key"]
-                    data = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
+                if store:
+                    data = store_member(name, data)
                     row = dict(row, sha256=digest(data))
                     expected[name] = row
                 info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
