@@ -108,3 +108,49 @@ test('Remaining Saves shows monthly limits without storage implementation detail
 test('provider heading uses the approved capitalization', async () => {
   assert.match(await src('shelf.html'), /<p class="provider-tagline">All Your Providers<\/p>/);
 });
+
+test('provider card stays clean and native authorization confirmation gates only Google consent', async () => {
+  const html = await src('shelf.html');
+  const drive = html.match(/<article[^>]*id="drive-card">[\s\S]*?<\/article>/)[0];
+  assert.doesNotMatch(drive, /drive-disclosure|application-specific Google Drive storage|Let's get connected/);
+  assert.match(drive, /id="connect" type="button">Connect<\/button>/);
+  assert.match(drive, /id="drive-allowance" type="button" hidden>Enable allowance recovery<\/button>/);
+  const script = await src('shelf.mjs');
+  const loop = script.slice(script.indexOf("for (const id of ['connect',"), script.indexOf('const tabs = '));
+  const nodes = new Map(), calls = [], confirmations = [];
+  const context = {
+    state:{google:{state:'disconnected'},dropbox:{state:'disconnected'},onedrive:{state:'disconnected'}},
+    connectionBusy:false,
+    $:id => { if (!nodes.has(id)) nodes.set(id,{addEventListener:(event,fn)=>{nodes.get(id).click=fn;}}); return nodes.get(id); },
+    confirm:message => { confirmations.push(message); return context.allow; },
+    allow:false,
+    request:async(action,params)=>{calls.push([action,params.confirmed]);},
+    report(){}, notify(){}, renderLoading(){}, refresh:async()=>{}
+  };
+  vm.runInNewContext(loop,context);
+  await nodes.get('connect').click();
+  assert.equal(calls.length,0);
+  assert.match(confirmations[0],/optional Google Drive app storage.*Free allowance.*decline.*still save/);
+  context.allow=true;
+  await nodes.get('connect').click();
+  context.state.google.state='connected';
+  context.allow=false;
+  await nodes.get('drive-allowance').click();
+  assert.deepEqual(calls,[['google.connect',true]]);
+  context.allow=true;
+  await nodes.get('drive-allowance').click();
+  context.allow=false;
+  await nodes.get('connect').click();
+  await nodes.get('dropbox-connect').click();
+  assert.deepEqual(calls,[['google.connect',true],['google.allowance',true],['google.disconnect',true],['dropbox.connect',true]]);
+  assert.equal(confirmations.length,4);
+});
+
+test('manifest cards removed and concurrency controls remain behind a native collapsed disclosure', async () => {
+  const html = await src('shelf.html');
+  assert.doesNotMatch(html, /class="manifest"|Upload Manifest|Export preview|Export active|Undo (Screenshot|Right-Click) import/);
+  assert.match(html, /<details class="setting-card concurrency-card"><summary>Concurrency<\/summary><div id="concurrency">/);
+  assert.match(await src('shelf.mjs'), /mountRates\(\$\('concurrency'\)\)/);
+  assert.match(await src('rate-ui.mjs'), /\['screenshot', 'native'\]/);
+  assert.match(await src('api.mjs'), /'manifest\.preview'/);
+});

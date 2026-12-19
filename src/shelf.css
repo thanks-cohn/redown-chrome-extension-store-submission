@@ -322,3 +322,12 @@ dialog#allowance-panel::backdrop {background:transparent}
 .shortcut-hint { text-align:center }
 #assigned-keys { min-height:2.5rem; overflow-wrap:anywhere }
 #assigned-keys kbd { display:inline-block; padding:2px 8px; border:2px solid; border-radius:7px; box-shadow:0 3px currentColor; background:var(--paper); font:inherit; font-weight:800 }
+
+
+/* Compact settings disclosure; native summary supports keyboard and screen readers. */
+.concurrency-card > summary { display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; font-weight:850; list-style:none; min-height:32px }
+.concurrency-card > summary::-webkit-details-marker { display:none }
+.concurrency-card > summary::after { content:""; width:9px; height:9px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); margin:0 5px 4px 0 }
+.concurrency-card[open] > summary::after { transform:rotate(225deg); margin-bottom:0 }
+.concurrency-card[open] > summary { border-bottom:1px solid currentColor; padding-bottom:8px; margin-bottom:8px }
+.concurrency-card .rate { border-radius:8px }

@@ -25,7 +25,10 @@ for (const provider of providers) {
     for (const [state,selected,condition] of cases) {
       assert.equal(providerCondition(provider,state,selected),condition);
       assert.equal(providerMessage(messages,provider,condition),messages[provider][condition]);
-      assert.ok(messages[provider][condition].trim());
+      if (provider === 'google' && condition === 'disconnected') {
+        assert.equal(messages[provider][condition], '');
+        assert.equal(providerMessage({},provider,condition), '');
+      } else assert.ok(messages[provider][condition].trim());
     }
   });
 }
