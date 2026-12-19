@@ -146,3 +146,23 @@ test('manifest cards removed and concurrency controls remain behind a native col
   assert.match(await src('rate-ui.mjs'), /\['screenshot', 'native'\]/);
   assert.match(await src('api.mjs'), /'manifest\.preview'/);
 });
+
+test('palette keeps its accessible day/night toggle and uses the replacement sun artwork', async () => {
+  const bytes = await readFile(new URL('../src/theme-icons/sun.png', import.meta.url));
+  assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'), 'cbeb7ae70226167bf2efe6ae1f502f62f08baf6d');
+  const icon = {}, root = {dataset:{}};
+  let toggle, label;
+  const values = new Map();
+  const button = {querySelector: () => icon, setAttribute: (key,value) => { assert.equal(key,'aria-label'); label=value; }, addEventListener: (event,fn) => { assert.equal(event,'click'); toggle=fn; }};
+  vm.runInNewContext(await src('shelf-theme.mjs'), {document:{documentElement:root,getElementById:()=>button},localStorage:{getItem:key=>values.get(key),setItem:(key,value)=>values.set(key,value)}});
+  assert.equal(icon.src,'theme-icons/moon.png');
+  assert.equal(label,'Switch to night');
+  toggle();
+  assert.equal(root.dataset.edition,'night');
+  assert.equal(icon.src,'theme-icons/sun.png');
+  assert.equal(label,'Switch to day');
+  toggle();
+  assert.equal(root.dataset.edition,'day');
+  assert.equal(icon.src,'theme-icons/moon.png');
+  assert.equal(label,'Switch to night');
+});
