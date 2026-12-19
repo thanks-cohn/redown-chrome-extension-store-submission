@@ -25,7 +25,6 @@ export function providerCondition(provider, status, selected) {
 
 export function providerMessage(messages, provider, condition) {
   const value = messages?.[provider]?.[condition];
-  if (provider === 'google' && condition === 'disconnected') return typeof value === 'string' ? value.trim() : '';
   return typeof value === 'string' && value.trim() ? value : fallback[condition] ?? fallback.error;
 }
 
