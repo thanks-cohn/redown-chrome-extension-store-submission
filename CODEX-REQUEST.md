@@ -17,3 +17,17 @@ Reproduce owner's visible JSON edit (increase 7 to 10, including structurally va
 
 ## Scope gate and delivery
 Only minimal AppData integration, necessary OAuth/disclosure changes, tests and packaging are authorized. If an existing accounting defect requires changes outside this scope, stop that expansion and report it for owner approval. Audit changed paths for contradictions, races, foreseeable failures and scope creep; correct in-scope findings and repeat audit. Preserve existing release qualification requirements; produce reproducible updated extension ZIP with consistent version metadata per existing conventions, changed-file inventory, test evidence, manual test instructions, remaining blockers and commit SHA. Do not label store-ready if required qualification is blocked. Push only main-v2 and verify remote contents. No deployment, live charges, store submission or merge to main.
+
+
+## Final Chrome Web Store review qualification
+
+After AppData implementation and regression qualification, audit the entire proposed store package against current official Chrome Web Store Developer Program Policies, user data and Limited Use requirements, Manifest V3 requirements and Google OAuth policies. Record official source URLs and review date. Approval is the objective, not a guarantee.
+
+- Verify single-purpose description, minimum necessary permissions and host access, accurate permission justifications, OAuth scope disclosures, privacy policy and dashboard data-use declarations. Ensure AppData allowance storage, licensing/payment behavior and actual data flows are accurately represented.
+- Inspect packaged code for remotely hosted executable code, unsafe dynamic execution, prohibited obfuscation, embedded secrets, development endpoints, test credentials, debug artifacts and unnecessary files. Distinguish legitimate remote API data from executable code.
+- Verify user consent, account disconnect/revocation, deletion controls, secure transport, minimal data collection and accurate free/Premium purchase terms. Do not claim behavior not demonstrated by code or tests.
+- Review onboarding, provider connection, save flows, error messages, accessibility, screenshots, icons, listing copy, support and privacy links for clarity and consistency. Produce reviewer instructions with reproducible steps and safe test access guidance; never include secrets or real customer data.
+- Check manifest, version, ZIP root, asset references, package contents and clean-profile installation. Re-run relevant regression tests on the exact final package and document hashes and evidence.
+- Prepare a reviewer-ready submission checklist, permission rationale, data-flow inventory, suggested dashboard declarations and listing copy. Clearly separate verified facts from owner actions and external verification prerequisites.
+- Preserve the narrow runtime scope above. Correct AppData-related defects and necessary documentation/packaging issues in scope. For unrelated runtime or UI changes, policy conflicts requiring broader changes, or external console actions, report a prioritized blocker and obtain owner approval rather than silently expanding scope. Do not weaken security, conceal behavior, remove legitimate functionality or make cosmetic changes solely to evade review.
+- Do not submit, deploy, change external settings, make live charges or merge to main. Report any unverified requirements or blockers explicitly; do not claim approval or store readiness when qualification is incomplete.
