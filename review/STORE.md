@@ -1,4 +1,4 @@
-# ReDown · Store draft for 0.1.18.42
+# ReDown · Store draft for 0.1.18.43
 
 **Qualification pending.** The images in fixtures are Chromium renders of the packaged UI with simulated Chrome responses. Replace them with installed screenshots before listing. No credentials or user records are included.
 

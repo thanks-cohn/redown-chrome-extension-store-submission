@@ -1,10 +1,10 @@
 === Source suite ===
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> redown-mini@0.1.18-42 test
+> redown-mini@0.1.18-43 test
 > node --test tests/*.mjs
 
-✔ RData isolated accounting (125.182187ms)
+✔ RData isolated accounting (130.939603ms)
 ℹ Six separate ten-credit pools; 60 total
 ℹ Each pool independently reserves ten, denies eleventh and leaves others unchanged
 ℹ Reserve, unknown, success and duplicate settlement
@@ -16,28 +16,28 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 ℹ Boundary -1ms, suspicious clock hold, verified exact reset, no carryover
 ℹ Malformed, conflicting, stale period or rollback evidence held
 ℹ Burst simulation 1/5/10/100/500 serial admissions never exceeds ten
-✔ baseline: valid visible 7 to 10 edits survive reinstall with no lower evidence (44.856037ms)
-✔ surviving private 7 wins all six pools after visible 10 edits and reinstall (31.550989ms)
-✔ empty private replica is initialized only after reconciliation (26.617552ms)
-✔ GOOGLE_QUOTA holds fresh admission and never replaces inaccessible private data (11.298748ms)
-✔ GOOGLE_NETWORK holds fresh admission and never replaces inaccessible private data (7.079535ms)
-✔ GOOGLE_TOKEN_EXPIRED holds fresh admission and never replaces inaccessible private data (5.360709ms)
-✔ GOOGLE_ACCESS_DENIED holds fresh admission and never replaces inaccessible private data (5.111156ms)
-✔ TIMEOUT holds fresh admission and never replaces inaccessible private data (4.393182ms)
-✔ MALFORMED holds fresh admission and never replaces inaccessible private data (4.539192ms)
-✔ private evidence survives visible read failure, stale private period renews normally (3.199988ms)
-✔ private write failure after delivery retains debit, retries and verifies (7.955523ms)
-✔ reservation and display wait for private discovery even with nonprovisional visible state (10.607046ms)
-✔ paid access bypasses Free sync and admission (1.664432ms)
-✔ new granular grant, declined scope, incremental authorization, silent restore and switch (14.006964ms)
-✔ disconnect during AppData listing discards result (3.603247ms)
-✔ private create, competing create, conditional update, 412 and stale version (14.350997ms)
-✔ duplicate private files merge lower evidence without updating either (7.098222ms)
-✔ legacy file-only restore never triggers a prompt or additional scope (0.720931ms)
-✔ incomplete private search cannot authorize creation (0.958784ms)
-✔ readback mismatch stays dirty until verified (3.784586ms)
-✔ valid private ledger is usable when visible bytes are malformed (1.906168ms)
-✔ RData codec and migration (53.123278ms)
+✔ baseline: valid visible 7 to 10 edits survive reinstall with no lower evidence (76.600072ms)
+✔ surviving private 7 wins all six pools after visible 10 edits and reinstall (20.65132ms)
+✔ empty private replica is initialized only after reconciliation (17.239692ms)
+✔ GOOGLE_QUOTA holds fresh admission and never replaces inaccessible private data (6.121173ms)
+✔ GOOGLE_NETWORK holds fresh admission and never replaces inaccessible private data (8.359267ms)
+✔ GOOGLE_TOKEN_EXPIRED holds fresh admission and never replaces inaccessible private data (5.110784ms)
+✔ GOOGLE_ACCESS_DENIED holds fresh admission and never replaces inaccessible private data (4.515774ms)
+✔ TIMEOUT holds fresh admission and never replaces inaccessible private data (5.733825ms)
+✔ MALFORMED holds fresh admission and never replaces inaccessible private data (6.128762ms)
+✔ private evidence survives visible read failure, stale private period renews normally (3.751438ms)
+✔ private write failure after delivery retains debit, retries and verifies (9.927491ms)
+✔ reservation and display wait for private discovery even with nonprovisional visible state (11.74766ms)
+✔ paid access bypasses Free sync and admission (2.496466ms)
+✔ new granular grant, declined scope, incremental authorization, silent restore and switch (20.396914ms)
+✔ disconnect during AppData listing discards result (2.630502ms)
+✔ private create, competing create, conditional update, 412 and stale version (24.304401ms)
+✔ duplicate private files merge lower evidence without updating either (5.232454ms)
+✔ legacy file-only restore never triggers a prompt or additional scope (1.948397ms)
+✔ incomplete private search cannot authorize creation (0.925756ms)
+✔ readback mismatch stays dirty until verified (6.336979ms)
+✔ valid private ledger is usable when visible bytes are malformed (1.673809ms)
+✔ RData codec and migration (77.763779ms)
 ℹ Readable JSON round trip preserves all six pools, journals, dates and revision
 ℹ Same-format migration idempotent; legal whitespace accepted
 ℹ Unknown version and unrelated payload preserved by refusal
@@ -47,59 +47,60 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 ℹ Alternate codec migrates losslessly with no change to accounting
 ℹ Lossy codec refused; ambiguous registry detection refused
 ℹ Canonical domain rejects extra fields rather than discarding them
-✔ serial admission and independent provider groups, failed release, uncertain, late verified proof (36.967358ms)
-✔ dispatch before publication, verify success, hold lost acknowledgement and bypass paid (29.004267ms)
-✔ paid bypass never touches broken accounting or providers (0.383794ms)
-✔ recover Dropbox usage via either authorized replica after provisional work and interrupted sync (55.765021ms)
-✔ old zero cannot override renewal, late proof settles only old period (1.337734ms)
-✔ unrelated names and duplicate Drive candidates never receive writes or downloads (5.959712ms)
-✔ IndexedDB admissions survive reopen and serialize across separate callers (39.400977ms)
-✔ paid activation interrupts sync before a write and preserves pending evidence (0.927788ms)
-✔ terminal transition zeros the known period once without changing the renewal anchor (1.036892ms)
-✔ recovery after verified removal preserves the internal ledger and does not recreate the file (4.444822ms)
-✔ Free completion after activation survives journal eviction and restart exactly once (597.521636ms)
-✔ alternate story and plain clients, interrupt migration and preserve invalid records (14.645944ms)
-✔ activation during an already submitted migration fences readback until Free returns (3.434667ms)
-✔ google: all actual shelf conditions and precedence (1.596373ms)
-✔ dropbox: all actual shelf conditions and precedence (0.485917ms)
-✔ onedrive: all actual shelf conditions and precedence (0.189648ms)
-✔ local is always ready; no invented save states (0.154377ms)
-✔ editing only copy changes output, not the selected condition (0.406426ms)
-✔ packaged config loads, malformed or missing config does not block startup (1.210966ms)
-✔ new Drive ledger is created, updated without v3 ETag, and recovered after total local uninstall (158.599604ms)
-✔ two authorized managed folders recover the unique existing ledger without changing save destination (9.116201ms)
-✔ stale version cannot overwrite newer remote data; 412 remains a failed sync (6.756425ms)
-✔ missing validators do not block reading or authorize unconditional writes (4.361233ms)
-✔ metadata version changes during download are rejected rather than merged as fresh evidence (3.607874ms)
-✔ ambiguous ledger names remain protected from download/creation/overwrite (2.931586ms)
-✔ newly discovered existing file prevents creation after an empty list (1.261639ms)
-✔ connected fresh snapshot waits for recovery instead of briefly publishing a reset counter (4.760757ms)
-✔ release header and footer remain dynamic, without Google Cloud concept (19.265953ms)
-✔ manifest points to exact donor icon blobs, with original extension identity (9.954002ms)
-✔ shelf hides diagnostic status, while actionable errors remain visible (7.256607ms)
-✔ Settings has a mouse cue, no QA panel or heading dot; diagnostics are a separate extension page (14.065977ms)
-✔ diagnostics preserve QA identity, enrollment and production return with existing authority (7.128175ms)
-✔ Remaining Saves shows monthly limits without storage implementation details (1.267905ms)
-✔ provider heading uses the approved capitalization (2.369673ms)
-✔ provider card stays clean and Google authorization is dispatched directly without an app pop-up (5.887104ms)
-✔ manifest cards removed and concurrency controls remain behind a native collapsed disclosure (5.846485ms)
-✔ fixed story (52.247917ms)
+✔ serial admission and independent provider groups, failed release, uncertain, late verified proof (45.699813ms)
+✔ dispatch before publication, verify success, hold lost acknowledgement and bypass paid (46.495704ms)
+✔ paid bypass never touches broken accounting or providers (1.109608ms)
+✔ recover Dropbox usage via either authorized replica after provisional work and interrupted sync (122.151802ms)
+✔ old zero cannot override renewal, late proof settles only old period (1.879809ms)
+✔ unrelated names and duplicate Drive candidates never receive writes or downloads (11.288008ms)
+✔ IndexedDB admissions survive reopen and serialize across separate callers (93.750434ms)
+✔ paid activation interrupts sync before a write and preserves pending evidence (1.822938ms)
+✔ terminal transition zeros the known period once without changing the renewal anchor (2.051177ms)
+✔ recovery after verified removal preserves the internal ledger and does not recreate the file (11.585086ms)
+✔ Free completion after activation survives journal eviction and restart exactly once (1314.584362ms)
+✔ alternate story and plain clients, interrupt migration and preserve invalid records (14.729825ms)
+✔ activation during an already submitted migration fences readback until Free returns (15.048614ms)
+✔ google: all actual shelf conditions and precedence (1.497085ms)
+✔ dropbox: all actual shelf conditions and precedence (0.33837ms)
+✔ onedrive: all actual shelf conditions and precedence (0.222435ms)
+✔ local is always ready; no invented save states (0.180422ms)
+✔ editing only copy changes output, not the selected condition (0.589084ms)
+✔ packaged config loads, malformed or missing config does not block startup (1.218901ms)
+✔ new Drive ledger is created, updated without v3 ETag, and recovered after total local uninstall (223.72319ms)
+✔ two authorized managed folders recover the unique existing ledger without changing save destination (26.771825ms)
+✔ stale version cannot overwrite newer remote data; 412 remains a failed sync (11.217656ms)
+✔ missing validators do not block reading or authorize unconditional writes (4.671185ms)
+✔ metadata version changes during download are rejected rather than merged as fresh evidence (3.268722ms)
+✔ ambiguous ledger names remain protected from download/creation/overwrite (7.194901ms)
+✔ newly discovered existing file prevents creation after an empty list (3.510045ms)
+✔ connected fresh snapshot waits for recovery instead of briefly publishing a reset counter (9.57303ms)
+✔ release header and footer remain dynamic, without Google Cloud concept (24.797406ms)
+✔ manifest points to exact donor icon blobs, with original extension identity (39.198657ms)
+✔ shelf hides diagnostic status, while actionable errors remain visible (11.148335ms)
+✔ Settings has a mouse cue, no QA panel or heading dot; diagnostics are a separate extension page (13.666714ms)
+✔ diagnostics preserve QA identity, enrollment and production return with existing authority (12.861345ms)
+✔ Remaining Saves shows monthly limits without storage implementation details (4.747086ms)
+✔ provider heading uses the approved capitalization (4.443392ms)
+✔ provider card stays clean and Google authorization is dispatched directly without an app pop-up (7.166246ms)
+✔ manifest cards removed and concurrency controls remain behind a native collapsed disclosure (7.70337ms)
+✔ palette keeps its accessible day/night toggle and uses the replacement sun artwork (22.941413ms)
+✔ fixed story (68.602646ms)
 ℹ 12 ten-word sentences and six allowance lines
 ℹ Each confirmed save removes one word from the correct line; pending is separate
 ℹ Zero remaining words round trips without losing other fields
 ℹ JSON migration preserves explicit ledger and pending state
 ℹ Edited story and unknown template rejected
 ℹ Replaceable twelve-by-ten template with old template decoding
-ℹ tests 60
+ℹ tests 61
 ℹ suites 0
-ℹ pass 60
+ℹ pass 61
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1089.714476
-=== Independently extracted ZIP suite ===
-✔ RData isolated accounting (106.351036ms)
+ℹ duration_ms 2164.654055
+=== Exact extracted ZIP suite (including node --check) ===
+✔ RData isolated accounting (134.019632ms)
 ℹ Six separate ten-credit pools; 60 total
 ℹ Each pool independently reserves ten, denies eleventh and leaves others unchanged
 ℹ Reserve, unknown, success and duplicate settlement
@@ -111,28 +112,28 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 ℹ Boundary -1ms, suspicious clock hold, verified exact reset, no carryover
 ℹ Malformed, conflicting, stale period or rollback evidence held
 ℹ Burst simulation 1/5/10/100/500 serial admissions never exceeds ten
-✔ baseline: valid visible 7 to 10 edits survive reinstall with no lower evidence (37.146053ms)
-✔ surviving private 7 wins all six pools after visible 10 edits and reinstall (13.209787ms)
-✔ empty private replica is initialized only after reconciliation (7.633958ms)
-✔ GOOGLE_QUOTA holds fresh admission and never replaces inaccessible private data (9.865704ms)
-✔ GOOGLE_NETWORK holds fresh admission and never replaces inaccessible private data (4.50446ms)
-✔ GOOGLE_TOKEN_EXPIRED holds fresh admission and never replaces inaccessible private data (5.382716ms)
-✔ GOOGLE_ACCESS_DENIED holds fresh admission and never replaces inaccessible private data (4.916787ms)
-✔ TIMEOUT holds fresh admission and never replaces inaccessible private data (5.480764ms)
-✔ MALFORMED holds fresh admission and never replaces inaccessible private data (6.141293ms)
-✔ private evidence survives visible read failure, stale private period renews normally (3.747309ms)
-✔ private write failure after delivery retains debit, retries and verifies (9.578257ms)
-✔ reservation and display wait for private discovery even with nonprovisional visible state (13.074307ms)
-✔ paid access bypasses Free sync and admission (1.527448ms)
-✔ new granular grant, declined scope, incremental authorization, silent restore and switch (13.410153ms)
-✔ disconnect during AppData listing discards result (2.875349ms)
-✔ private create, competing create, conditional update, 412 and stale version (9.224291ms)
-✔ duplicate private files merge lower evidence without updating either (5.420083ms)
-✔ legacy file-only restore never triggers a prompt or additional scope (0.591926ms)
-✔ incomplete private search cannot authorize creation (1.001376ms)
-✔ readback mismatch stays dirty until verified (4.502092ms)
-✔ valid private ledger is usable when visible bytes are malformed (1.241691ms)
-✔ RData codec and migration (39.793702ms)
+✔ baseline: valid visible 7 to 10 edits survive reinstall with no lower evidence (50.428727ms)
+✔ surviving private 7 wins all six pools after visible 10 edits and reinstall (29.819914ms)
+✔ empty private replica is initialized only after reconciliation (24.291213ms)
+✔ GOOGLE_QUOTA holds fresh admission and never replaces inaccessible private data (15.630354ms)
+✔ GOOGLE_NETWORK holds fresh admission and never replaces inaccessible private data (10.373726ms)
+✔ GOOGLE_TOKEN_EXPIRED holds fresh admission and never replaces inaccessible private data (6.182228ms)
+✔ GOOGLE_ACCESS_DENIED holds fresh admission and never replaces inaccessible private data (10.214363ms)
+✔ TIMEOUT holds fresh admission and never replaces inaccessible private data (6.865406ms)
+✔ MALFORMED holds fresh admission and never replaces inaccessible private data (5.87317ms)
+✔ private evidence survives visible read failure, stale private period renews normally (2.844132ms)
+✔ private write failure after delivery retains debit, retries and verifies (12.046043ms)
+✔ reservation and display wait for private discovery even with nonprovisional visible state (12.704714ms)
+✔ paid access bypasses Free sync and admission (3.987401ms)
+✔ new granular grant, declined scope, incremental authorization, silent restore and switch (15.154262ms)
+✔ disconnect during AppData listing discards result (2.490387ms)
+✔ private create, competing create, conditional update, 412 and stale version (10.585688ms)
+✔ duplicate private files merge lower evidence without updating either (7.167657ms)
+✔ legacy file-only restore never triggers a prompt or additional scope (1.0673ms)
+✔ incomplete private search cannot authorize creation (0.856718ms)
+✔ readback mismatch stays dirty until verified (3.783347ms)
+✔ valid private ledger is usable when visible bytes are malformed (1.416663ms)
+✔ RData codec and migration (59.423866ms)
 ℹ Readable JSON round trip preserves all six pools, journals, dates and revision
 ℹ Same-format migration idempotent; legal whitespace accepted
 ℹ Unknown version and unrelated payload preserved by refusal
@@ -142,58 +143,59 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 ℹ Alternate codec migrates losslessly with no change to accounting
 ℹ Lossy codec refused; ambiguous registry detection refused
 ℹ Canonical domain rejects extra fields rather than discarding them
-✔ serial admission and independent provider groups, failed release, uncertain, late verified proof (26.130115ms)
-✔ dispatch before publication, verify success, hold lost acknowledgement and bypass paid (19.334884ms)
-✔ paid bypass never touches broken accounting or providers (0.284563ms)
-✔ recover Dropbox usage via either authorized replica after provisional work and interrupted sync (42.189622ms)
-✔ old zero cannot override renewal, late proof settles only old period (1.450244ms)
-✔ unrelated names and duplicate Drive candidates never receive writes or downloads (5.343192ms)
-✔ IndexedDB admissions survive reopen and serialize across separate callers (36.162116ms)
-✔ paid activation interrupts sync before a write and preserves pending evidence (0.965331ms)
-✔ terminal transition zeros the known period once without changing the renewal anchor (1.35189ms)
-✔ recovery after verified removal preserves the internal ledger and does not recreate the file (4.598959ms)
-✔ Free completion after activation survives journal eviction and restart exactly once (578.067015ms)
-✔ alternate story and plain clients, interrupt migration and preserve invalid records (9.665529ms)
-✔ activation during an already submitted migration fences readback until Free returns (3.240306ms)
-✔ google: all actual shelf conditions and precedence (1.596061ms)
-✔ dropbox: all actual shelf conditions and precedence (0.277823ms)
-✔ onedrive: all actual shelf conditions and precedence (0.159851ms)
-✔ local is always ready; no invented save states (0.142064ms)
-✔ editing only copy changes output, not the selected condition (0.32166ms)
-✔ packaged config loads, malformed or missing config does not block startup (1.197224ms)
-✔ new Drive ledger is created, updated without v3 ETag, and recovered after total local uninstall (121.066858ms)
-✔ two authorized managed folders recover the unique existing ledger without changing save destination (8.835493ms)
-✔ stale version cannot overwrite newer remote data; 412 remains a failed sync (6.293419ms)
-✔ missing validators do not block reading or authorize unconditional writes (4.231334ms)
-✔ metadata version changes during download are rejected rather than merged as fresh evidence (2.696265ms)
-✔ ambiguous ledger names remain protected from download/creation/overwrite (2.570871ms)
-✔ newly discovered existing file prevents creation after an empty list (1.211664ms)
-✔ connected fresh snapshot waits for recovery instead of briefly publishing a reset counter (5.355692ms)
-✔ release header and footer remain dynamic, without Google Cloud concept (14.63229ms)
-✔ manifest points to exact donor icon blobs, with original extension identity (8.807247ms)
-✔ shelf hides diagnostic status, while actionable errors remain visible (4.490025ms)
-✔ Settings has a mouse cue, no QA panel or heading dot; diagnostics are a separate extension page (3.703291ms)
-✔ diagnostics preserve QA identity, enrollment and production return with existing authority (6.718285ms)
-✔ Remaining Saves shows monthly limits without storage implementation details (3.673856ms)
-✔ provider heading uses the approved capitalization (3.034631ms)
-✔ provider card stays clean and Google authorization is dispatched directly without an app pop-up (5.954526ms)
-✔ manifest cards removed and concurrency controls remain behind a native collapsed disclosure (5.612213ms)
-✔ fixed story (28.55764ms)
+✔ serial admission and independent provider groups, failed release, uncertain, late verified proof (48.956294ms)
+✔ dispatch before publication, verify success, hold lost acknowledgement and bypass paid (29.228296ms)
+✔ paid bypass never touches broken accounting or providers (0.77469ms)
+✔ recover Dropbox usage via either authorized replica after provisional work and interrupted sync (52.169501ms)
+✔ old zero cannot override renewal, late proof settles only old period (1.028662ms)
+✔ unrelated names and duplicate Drive candidates never receive writes or downloads (5.589461ms)
+✔ IndexedDB admissions survive reopen and serialize across separate callers (42.16685ms)
+✔ paid activation interrupts sync before a write and preserves pending evidence (1.536752ms)
+✔ terminal transition zeros the known period once without changing the renewal anchor (1.27136ms)
+✔ recovery after verified removal preserves the internal ledger and does not recreate the file (4.673527ms)
+✔ Free completion after activation survives journal eviction and restart exactly once (744.79202ms)
+✔ alternate story and plain clients, interrupt migration and preserve invalid records (50.521778ms)
+✔ activation during an already submitted migration fences readback until Free returns (6.081724ms)
+✔ google: all actual shelf conditions and precedence (2.211742ms)
+✔ dropbox: all actual shelf conditions and precedence (0.242116ms)
+✔ onedrive: all actual shelf conditions and precedence (0.174456ms)
+✔ local is always ready; no invented save states (0.125784ms)
+✔ editing only copy changes output, not the selected condition (0.757128ms)
+✔ packaged config loads, malformed or missing config does not block startup (1.347177ms)
+✔ new Drive ledger is created, updated without v3 ETag, and recovered after total local uninstall (161.723519ms)
+✔ two authorized managed folders recover the unique existing ledger without changing save destination (9.771496ms)
+✔ stale version cannot overwrite newer remote data; 412 remains a failed sync (5.807925ms)
+✔ missing validators do not block reading or authorize unconditional writes (4.265601ms)
+✔ metadata version changes during download are rejected rather than merged as fresh evidence (4.127498ms)
+✔ ambiguous ledger names remain protected from download/creation/overwrite (3.939678ms)
+✔ newly discovered existing file prevents creation after an empty list (1.338682ms)
+✔ connected fresh snapshot waits for recovery instead of briefly publishing a reset counter (5.623132ms)
+✔ release header and footer remain dynamic, without Google Cloud concept (27.65865ms)
+✔ manifest points to exact donor icon blobs, with original extension identity (27.018255ms)
+✔ shelf hides diagnostic status, while actionable errors remain visible (5.631989ms)
+✔ Settings has a mouse cue, no QA panel or heading dot; diagnostics are a separate extension page (9.477993ms)
+✔ diagnostics preserve QA identity, enrollment and production return with existing authority (21.787732ms)
+✔ Remaining Saves shows monthly limits without storage implementation details (3.969847ms)
+✔ provider heading uses the approved capitalization (2.640255ms)
+✔ provider card stays clean and Google authorization is dispatched directly without an app pop-up (7.312749ms)
+✔ manifest cards removed and concurrency controls remain behind a native collapsed disclosure (5.781536ms)
+✔ palette keeps its accessible day/night toggle and uses the replacement sun artwork (28.15569ms)
+✔ fixed story (47.202367ms)
 ℹ 12 ten-word sentences and six allowance lines
 ℹ Each confirmed save removes one word from the correct line; pending is separate
 ℹ Zero remaining words round trips without losing other fields
 ℹ JSON migration preserves explicit ledger and pending state
 ℹ Edited story and unknown template rejected
 ℹ Replaceable twelve-by-ten template with old template decoding
-ℹ tests 60
+ℹ tests 61
 ℹ suites 0
-ℹ pass 60
+ℹ pass 61
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 924.094252
-=== Deterministic package verification ===
-89 members verified 9180618954744b490611c5980742ec9f0958f0dd322397214861eaaa5b8c184e
-ReDown-0.1.18.42-store.zip 9180618954744b490611c5980742ec9f0958f0dd322397214861eaaa5b8c184e ajppphdiamdobknpamcheohmdbdbeoal 0.1.18.42
+ℹ duration_ms 1230.276077
+=== Verification ===
+89 members verified a8afff32bb3309bf0792a1970bff05de040dd822b49de7d44c1cd18a66d8c5d0
+ReDown-0.1.18.43-store.zip a8afff32bb3309bf0792a1970bff05de040dd822b49de7d44c1cd18a66d8c5d0 ajppphdiamdobknpamcheohmdbdbeoal 0.1.18.43
 89 members, 78 distinct manifest and static references checked

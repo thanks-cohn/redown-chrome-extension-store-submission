@@ -1,10 +1,10 @@
-Changes from b4891822546a67ba7c2ec32106cbac48692d2eaf (0.1.18.41):
+Changes from e84afca1a01a91d149c23a6db761baebdc4e04c3 (0.1.18.42):
+Owner upload d88c664d-dfca-476d-bf9c-67bfcdd4f5bd.png moved to the existing sun asset paths.
 M	README.md
 M	SHA256SUMS
 M	build-receipt.json
 M	extension/manifest.json
-M	extension/shelf.css
-M	extension/shelf.html
+M	extension/theme-icons/sun.png
 M	package-lock.json
 M	package.json
 M	review/CHANGES.txt
@@ -13,7 +13,6 @@ M	review/QUALIFICATION.md
 M	review/STORE.md
 M	review/TESTS.txt
 M	src/manifest.json
-M	src/shelf.css
-M	src/shelf.html
+M	src/theme-icons/sun.png
 M	tests/release-polish.test.mjs
-LOCAL ONLY	ReDown-0.1.18.42-store.zip (verified, delivered separately; GitHub binary transport limitation)
+LOCAL ONLY ReDown-0.1.18.43-store.zip (verified; delivered separately)
