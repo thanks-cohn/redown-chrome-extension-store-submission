@@ -3,6 +3,7 @@ import { byteLimit, equalData, issue } from './contract.mjs';
 import { sha256 } from './operations.mjs';
 
 export const scope = 'https://www.googleapis.com/auth/drive.file';
+export const appScope = 'https://www.googleapis.com/auth/drive.appdata';
 export const origin = 'https://www.googleapis.com';
 const files = '/drive/v3/files';
 const upload = '/upload/drive/v3/files';
@@ -109,7 +110,7 @@ export function createGoogle({ registration, identity, storage, request = fetch,
       }
       emit('google','api',{...info,http:response?.status,state:'failed',code});
       assertEpoch(epoch);
-      if (code==='GOOGLE_TOKEN_EXPIRED' && info.api!=='drive.about' && current?.token===token) {
+      if (code==='GOOGLE_TOKEN_EXPIRED' && !refs.allowanceOnly && info.api!=='drive.about' && current?.token===token) {
         connectionError=code;
         authFailure={http:401,stage:info.api};
         emit('google','auth',{provider:'google',state:'disconnected',code,http:401,stage:info.api});
@@ -131,10 +132,10 @@ export function createGoogle({ registration, identity, storage, request = fetch,
     catch { stop('GOOGLE_RESPONSE_INVALID'); }
   }
 
-  async function browserGrant(interactive) {
+  async function browserGrant(interactive, extra = false) {
     const grant = await new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(issue('GOOGLE_AUTH_TIMEOUT')), interactive ? 120000 : 4000);
-      Promise.resolve().then(() => identity.getAuthToken({ interactive, scopes: [scope], enableGranularPermissions: true }))
+      Promise.resolve().then(() => identity.getAuthToken({ interactive, scopes: extra ? [scope,appScope] : [scope], enableGranularPermissions: true }))
         .then(resolve, error => {
           // Translate Chrome's diagnostic without retaining its raw text.
           const message = error?.message ?? '';
@@ -147,21 +148,32 @@ export function createGoogle({ registration, identity, storage, request = fetch,
     const token = typeof grant === 'string' ? grant : grant?.token;
     if (!token) stop('GOOGLE_AUTH_REQUIRED');
     if (typeof grant !== 'string' && Array.isArray(grant.grantedScopes) && !grant.grantedScopes.includes(scope)) stop('GOOGLE_SCOPE_REQUIRED');
-    return token;
+    return {token, appData: extra && grant?.grantedScopes?.includes(appScope) === true};
   }
 
-  async function auth(interactive, expected, epoch) {
+  async function auth(interactive, expected, epoch, extra = current?.appData) {
     if (!registered) stop('GOOGLE_REGISTRATION_REQUIRED');
     // Regular googleToken reuses a verified, memory-only grant. Chrome can
     // temporarily miss its own cache immediately after interactive consent.
-    let token = current?.token;
+    async function acquire(prompt) {
+      if (extra && registration.scopes.includes(appScope)) {
+        try { return await browserGrant(prompt,true); }
+        catch (error) {
+          assertEpoch(epoch);
+          if (!['GOOGLE_AUTH_REQUIRED','GOOGLE_CONSENT_CANCELLED','GOOGLE_SCOPE_REQUIRED'].includes(error.code)) throw error;
+          // Reuse an existing file-only grant without a second prompt.
+        }
+      }
+      return browserGrant(prompt && !registration.scopes.includes(appScope));
+    }
+    let {token,appData} = current ?? {};
     if (!token) {
-      try { token = await browserGrant(interactive); }
+      try { ({token,appData} = await acquire(interactive)); }
       catch (error) {
         if (error.code !== 'GOOGLE_AUTH_REQUIRED' || interactive) throw error;
         await new Promise(resolve => setTimeout(resolve, 300));
         assertEpoch(epoch);
-        token = await browserGrant(false);
+        ({token,appData} = await acquire(false));
       }
     }
     assertEpoch(epoch);
@@ -178,7 +190,7 @@ export function createGoogle({ registration, identity, storage, request = fetch,
       emit('google','auth',{provider:'google',state:'renewal',code:error.code});
       await identity.removeCachedAuthToken({ token }).catch(() => {});
       assertEpoch(epoch);
-      token = await browserGrant(false);
+      ({token,appData} = await acquire(false));
       data = await probe();
       emit('google','auth',{provider:'google',state:'renewed'});
     }
@@ -189,8 +201,10 @@ export function createGoogle({ registration, identity, storage, request = fetch,
       invalidate();
       stop('GOOGLE_AUTH_CHANGED');
     }
-    if (current) current.token = token;
-    return { token, accountId, signal };
+    // An older successful probe must not replace an incremental grant.
+    if (current && current.token !== token && extra === current.appData)
+      Object.assign(current,{token,appData});
+    return { token, accountId, signal, appData };
   }
 
   function readiness() {
@@ -204,7 +218,7 @@ export function createGoogle({ registration, identity, storage, request = fetch,
 
   function status() {
     return { state: !registered ? 'unregistered' : current ? 'connected' : connecting ? 'connecting' : 'disconnected',
-      folderReady: Boolean(current?.folder), folderPending: Boolean(folderWork), folderError, connectionError, ...(authFailure && {authFailure}) };
+      appData: Boolean(current?.appData), folderReady: Boolean(current?.folder), folderPending: Boolean(folderWork), folderError, connectionError, ...(authFailure && {authFailure}) };
   }
 
   function invalidate() {
@@ -231,13 +245,13 @@ export function createGoogle({ registration, identity, storage, request = fetch,
       folderError = undefined;
       connectionError = undefined;
       authFailure = undefined;
-      const { token, accountId } = await auth(interactive, interactive ? null : saved.accountId, operation);
+      const { token, accountId, appData } = await auth(interactive, interactive ? null : saved.accountId, operation, interactive || saved.appData === true);
       assertEpoch(operation);
       const epoch = interactive ? crypto.randomUUID() : saved.epoch;
       if (typeof epoch !== 'string' || !/^[a-f0-9-]{36}$/u.test(epoch)) stop('GOOGLE_AUTH_CHANGED');
-      if (interactive) await persist(connectionKey, { accountId, epoch });
+      if (interactive) await persist(connectionKey, { accountId, epoch, appData });
       assertEpoch(operation);
-      current = { accountId, epoch, token };
+      current = { accountId, epoch, token, appData };
       return status();
     })().catch(error => {
       connectionError = error.code ?? 'GOOGLE_AUTH_REQUIRED';
@@ -483,6 +497,43 @@ export function createGoogle({ registration, identity, storage, request = fetch,
     return verify(target, output, output.objectId, await context(target));
   }
 
+  // Upgrade a file-only connection without changing destination authorities.
+  async function enableAllowance() {
+    const entry = current, epoch = generation;
+    if (!entry || !registration.scopes.includes(appScope)) stop('GOOGLE_AUTH_REQUIRED');
+    const grant = await browserGrant(true,true);
+    assertEpoch(epoch);
+    if (!grant.appData) stop('GOOGLE_SCOPE_REQUIRED');
+    const about = await json('/drive/v3/about?fields=user(permissionId)',grant.token,epoch,AbortSignal.timeout(12000));
+    assertEpoch(epoch);
+    if (about.user?.permissionId !== entry.accountId) stop('GOOGLE_AUTH_CHANGED');
+    await persist(connectionKey,{accountId:entry.accountId,epoch:entry.epoch,appData:true});
+    assertEpoch(epoch);
+    Object.assign(entry,grant);
+    changed();
+    return status();
+  }
+
+  function allowanceSession() { return current?.appData ? generation : undefined; }
+
+  async function appReplica(free) {
+    const target = readiness()['general-cloud'];
+    const {token,epoch,signal} = await context(target);
+    function checkSession() {
+      if (allowanceSession() !== epoch || current.accountId !== target.accountId) stop('GOOGLE_AUTH_CHANGED');
+    }
+    checkSession();
+    const copy = await driveReplica('google-appdata:'+target.accountId,'appDataFolder',async (path,options) => {
+      await free();
+      checkSession();
+      const response = await send(path,token,epoch,signal,options,{allowanceOnly:true});
+      checkSession();
+      return response;
+    });
+    checkSession();
+    return {...copy,checkSession};
+  }
+
   async function replica(free) {
     // Folder ambiguity belongs to the save destination resolver. For RData
     // only, inspect already-authorized, app-marked root folders to recover a
@@ -505,13 +556,15 @@ export function createGoogle({ registration, identity, storage, request = fetch,
       if (!writable(folder) || (listed &&
           (listed.parents?.length!==1 || folder.parents?.length!==1 ||
            listed.parents[0]!==folder.parents[0]))) stop('GOOGLE_FOLDER_UNVERIFIED');
-      return driveReplica(key,parent,async (path,options) => {
+      const copy = await driveReplica(key,parent,async (path,options) => {
         await free();
         assertEpoch(epoch);
         if (current?.accountId !== target.accountId ||
             (!ambiguous && current.folder !== parent)) stop('GOOGLE_FOLDER_UNVERIFIED');
         return send(path,token,epoch,signal,options);
       });
+      assertEpoch(epoch);
+      return {...copy,checkSession:()=>assertEpoch(epoch)};
     }
     if (!ambiguous) return inspect(target.parentId);
     const folders = await managedFolders(grant,epoch);
@@ -529,5 +582,5 @@ export function createGoogle({ registration, identity, storage, request = fetch,
     return copies[0];
   }
 
-  return { replica, connect, restore, disconnect, invalidate, prepareFolder, publish, reconcile, readiness, status };
+  return { replica, appReplica, allowanceSession, enableAllowance, connect, restore, disconnect, invalidate, prepareFolder, publish, reconcile, readiness, status };
 }

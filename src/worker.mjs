@@ -73,7 +73,7 @@ export function start(api, options = {}) {
   }
   let connections = '';
   function connectionChanged() {
-    const next = JSON.stringify(combined());
+    const next = JSON.stringify([combined(),google.allowanceSession?.()]);
     if (connections !== next) allowance?.schedule();
     connections = next;
   }

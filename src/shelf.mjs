@@ -263,6 +263,7 @@ function renderProviders() {
     $(provider+'-prepare').hidden = !ready || !state[provider+'Selected'] || db.folderReady || db.folderPending;
   }
   const connected = state.google.state === 'connected';
+  $('drive-allowance').hidden = !connected || state.google.appData;
   $('drive-card').classList.toggle('disconnected', !connected);
   $('drive-state').classList.toggle('ready', connected);
   $('drive-state').textContent = connected ? 'Connected' : state.google.state === 'connecting' ? 'Connecting' : 'Not connected';
@@ -466,11 +467,11 @@ for (const input of document.querySelectorAll('[data-provider]')) input.addEvent
   });
 });
 
-for (const id of ['connect', 'prepare-folder', 'dropbox-connect', 'dropbox-prepare', 'dropbox-forget', 'onedrive-connect', 'onedrive-prepare', 'onedrive-forget']) {
+for (const id of ['connect', 'drive-allowance', 'prepare-folder', 'dropbox-connect', 'dropbox-prepare', 'dropbox-forget', 'onedrive-connect', 'onedrive-prepare', 'onedrive-forget']) {
   const button = $(id);
   button.addEventListener('click', async () => {
     if (connectionBusy) return;
-    const action = id === 'dropbox-prepare' ? 'dropbox.folder' :
+    const action = id === 'drive-allowance' ? 'google.allowance' : id === 'dropbox-prepare' ? 'dropbox.folder' :
       id === 'dropbox-forget' ? 'dropbox.disconnect' :
       id === 'dropbox-connect' ? (state?.dropbox.state === 'connected' ? 'dropbox.disconnect' : 'dropbox.connect') :
       id === 'onedrive-prepare' ? 'onedrive.folder' :
