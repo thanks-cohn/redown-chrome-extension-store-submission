@@ -14,7 +14,7 @@ def digest(content):
     return sha256(content).hexdigest()
 
 
-def package():
+def package(store=False):
     receipt = json.loads((DIST / "build-receipt.json").read_bytes())
     members = receipt["members"]
     expected = {row["path"]: row for row in members}
@@ -24,6 +24,8 @@ def package():
     if any(path.is_symlink() for path in paths) or len(expected) != len(members) or set(expected) != actual:
         raise ValueError("Unexpected or missing member")
     target = DIST / ("redown-mini-" + receipt["version"] + "-unpacked.zip")
+    if store:
+        target = DIST / f"ReDown-{receipt['version']}-store.zip"
     with NamedTemporaryFile(dir=DIST, delete=False) as handle:
         stage = Path(handle.name)
     try:
@@ -36,6 +38,12 @@ def package():
                 data = path.read_bytes()
                 if len(data) != row["bytes"] or digest(data) != row["sha256"]:
                     raise ValueError("Build receipt differs: " + name)
+                if store and name == "manifest.json":
+                    manifest = json.loads(data)
+                    del manifest["key"]
+                    data = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
+                    row = dict(row, sha256=digest(data))
+                    expected[name] = row
                 info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
                 info.create_system = 3
                 info.external_attr = 0o100644 << 16
@@ -51,8 +59,9 @@ def package():
     finally:
         stage.unlink(missing_ok=True)
     print(json.dumps({"artifact": str(target), "bytes": target.stat().st_size, "sha256": digest(target.read_bytes()),
-                      "membersSha256": receipt["membersSha256"]}, indent=2))
+                      "sourceMembersSha256": receipt["membersSha256"]}, indent=2))
 
 
 if __name__ == "__main__":
     package()
+    package(store=True)

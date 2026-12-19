@@ -1,13 +1,14 @@
 # ReDown Mini 0.1.18.43 · BLOCKED for submission
 
-Copy this entire directory to retain source, build tools, tests, release bytes, notices and review drafts. The single Store candidate is **ReDown-0.1.18.43-store.zip**. The verified ZIP was delivered separately to the owner because previous GitHub binary uploads were rejected. This branch contains its exact unpacked runtime, source, build receipt and checksum. The old 0.1.18.38 ZIP remains available in Git history. To reproduce the new ZIP locally, run the commands below. It contains only runtime files. Do not upload this directory. Publication, installed Chrome verification, connected services and review remain pending.
+Use only **dist/ReDown-0.1.18.43-store.zip** for Chrome Web Store upload. Packaging removes the top-level manifest key from that archive alone. The development ZIP, unpacked directories and build receipt retain the development identity. SHA256SUMS covers the Store ZIP. Installed Chrome and connected-service qualification remain pending.
+
+Before release, compare the dashboard ID with `ajppphdiamdobknpamcheohmdbdbeoal`. Google requires the manifest OAuth client to be registered for the Store ID. Register `https://<store-id>.chromiumapp.org/dropbox` and `https://<store-id>.chromiumapp.org/onedrive` with the respective providers. OneDrive also explicitly requires the development ID in onedrive.mjs and shows it in shelf.mjs. A different ID requires a code change before OneDrive can connect. Licensing uses the redown-unlimited audience and installation keys. Check Supabase origin rules for `chrome-extension://<store-id>` and test activation and recovery in a fresh Store profile. Different IDs have separate local storage.
 
 The original runtime came from thanks-cohn/Click2Cloud at 42f52b11c94b446944cede9ba19548e25a5efbca. Additional tests come from 11c9e056fdf04a42a9a5c0a32e3ed56bec0c0157. The main-v2 receipt lists each runtime digest. Node 24.22.3 and Python 3.12.14 build without external packages or Git. Run from here.
 
 ```sh
 node build.mjs
 python3 package.py
-[ -f ReDown-0.1.18.43-store.zip ] || cp dist/redown-mini-0.1.18.43-unpacked.zip ReDown-0.1.18.43-store.zip
 python3 verify.py
 python3 review/audit.py
 npm ci --ignore-scripts

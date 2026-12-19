@@ -9,13 +9,16 @@ from zipfile import ZipFile
 
 root = Path(__file__).resolve().parents[1]
 digest, filename = (root/'SHA256SUMS').read_text().split()
-if sha256((root/filename).read_bytes()).hexdigest() != digest:
+if sha256((root/'dist'/filename).read_bytes()).hexdigest() != digest:
     raise ValueError('Wrong release ZIP')
-with ZipFile(root/filename) as archive:
+with ZipFile(root/'dist'/filename) as archive:
     names = set(archive.namelist())
     manifest = json.loads(archive.read('manifest.json'))
-    key = sha256(base64.b64decode(manifest['key'])).hexdigest()[:32]
+    development = json.loads((root/'extension/manifest.json').read_bytes())
+    key = sha256(base64.b64decode(development.pop('key'))).hexdigest()[:32]
     extension_id = key.translate(str.maketrans('0123456789abcdef', 'abcdefghijklmnop'))
+    if 'key' in manifest or manifest != development:
+        raise ValueError('Store manifest must omit only the development key')
     if extension_id != 'ajppphdiamdobknpamcheohmdbdbeoal' or manifest['manifest_version'] != 3:
         raise ValueError('Identity or manifest version')
     if set(manifest['oauth2']['scopes']) != {'https://www.googleapis.com/auth/drive.'+s for s in ('file','appdata')}:
@@ -43,5 +46,5 @@ with ZipFile(root/filename) as archive:
                 assets.add(posixpath.normpath(posixpath.join(posixpath.dirname(name),ref.split('?')[0].split('#')[0])))
     if assets-names:
         raise ValueError(sorted(assets-names))
-    print(filename,digest,extension_id,manifest['version'])
+    print(filename,digest,"development ID",extension_id,manifest['version'])
     print(len(names),'members,',len(assets),'distinct manifest and static references checked')

@@ -23,8 +23,15 @@ for folder in ('extension', 'dist/unpacked'):
     check({p.relative_to(base).as_posix(): digest(p.read_bytes())
            for p in files if p.is_file()} == expected, folder)
 sha, name = (root / 'SHA256SUMS').read_text().split()
-for file in (root / name, root / 'dist' / f"redown-mini-{receipt['version']}-unpacked.zip"):
-    check(digest(file.read_bytes()) == sha, file)
+dev = root / 'dist' / f"redown-mini-{receipt['version']}-unpacked.zip"
+store = root / 'dist' / name
+for file in (dev, store):
+    baseline = json.loads((root / 'src/manifest.json').read_bytes())
+    if file == store:
+        del baseline['key']
+        check(digest(file.read_bytes()) == sha, file)
+    else:
+        check(digest(file.read_bytes()) == 'a8afff32bb3309bf0792a1970bff05de040dd822b49de7d44c1cd18a66d8c5d0', file)
     with ZipFile(file) as z:
         check(z.namelist() == list(expected), 'file order or inventory')
         for entry in z.infolist():
@@ -32,10 +39,11 @@ for file in (root / name, root / 'dist' / f"redown-mini-{receipt['version']}-unp
             check(not path.is_absolute() and '..' not in path.parts and
                   '\\' not in entry.filename and entry.external_attr >> 16 == 0o100644, path)
             data = z.read(entry)
-            check(digest(data) == expected[entry.filename], path)
+            if file != store or entry.filename != 'manifest.json':
+                check(digest(data) == expected[entry.filename], path)
             if path.suffix in {'.html','.mjs','.json','.css','.svg'}:
                 check(not re.search(rb'BEGIN (?:RSA |EC )?PRIVATE KEY|(?:sk|rk)_(?:live|test)_\w{8,}|whsec_\w{8,}|\beval\s*\(|new Function\s*\(|<script[^>]*src=["\x27]https?://', data), path)
         manifest = json.loads(z.read('manifest.json'))
-        check(manifest == json.loads((root / 'src/manifest.json').read_bytes()), 'manifest')
+        check(manifest == baseline, 'manifest')
         check(manifest['version'] == receipt['version'], 'version')
 print(len(expected), 'members verified', sha)
