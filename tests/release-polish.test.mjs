@@ -107,6 +107,7 @@ test('Remaining Saves shows monthly limits without storage implementation detail
 
 test('provider heading uses the approved capitalization', async () => {
   assert.match(await src('shelf.html'), /<p class="provider-tagline">All Your Providers<\/p>/);
+  assert.match(await src('shelf.html'), /<strong>Clickity, Clack!<\/strong>/);
 });
 
 test('provider card stays clean and Google authorization is dispatched directly without an app pop-up', async () => {
