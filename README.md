@@ -1,13 +1,13 @@
-# ReDown Mini 0.1.18.40 · BLOCKED for submission
+# ReDown Mini 0.1.18.41 · BLOCKED for submission
 
-Copy this entire directory to retain source, build tools, tests, release bytes, notices and review drafts. The single Store candidate is **ReDown-0.1.18.40-store.zip**. The verified ZIP was delivered separately to the owner because the GitHub binary upload was rejected. This branch contains its exact unpacked runtime, source, build receipt and checksum. The old 0.1.18.38 ZIP remains available in Git history. To reproduce the new ZIP locally, run the commands below. It contains only runtime files. Do not upload this directory. Publication, installed Chrome verification, connected services and review remain pending.
+Copy this entire directory to retain source, build tools, tests, release bytes, notices and review drafts. The single Store candidate is **ReDown-0.1.18.41-store.zip**. The verified ZIP was delivered separately to the owner because the GitHub binary upload was rejected. This branch contains its exact unpacked runtime, source, build receipt and checksum. The old 0.1.18.38 ZIP remains available in Git history. To reproduce the new ZIP locally, run the commands below. It contains only runtime files. Do not upload this directory. Publication, installed Chrome verification, connected services and review remain pending.
 
 The original runtime came from thanks-cohn/Click2Cloud at 42f52b11c94b446944cede9ba19548e25a5efbca. Additional tests come from 11c9e056fdf04a42a9a5c0a32e3ed56bec0c0157. The main-v2 receipt lists each runtime digest. Node 24.22.3 and Python 3.12.14 build without external packages or Git. Run from here.
 
 ```sh
 node build.mjs
 python3 package.py
-[ -f ReDown-0.1.18.40-store.zip ] || cp dist/redown-mini-0.1.18.40-unpacked.zip ReDown-0.1.18.40-store.zip
+[ -f ReDown-0.1.18.41-store.zip ] || cp dist/redown-mini-0.1.18.41-unpacked.zip ReDown-0.1.18.41-store.zip
 python3 verify.py
 python3 review/audit.py
 npm ci --ignore-scripts
@@ -24,4 +24,4 @@ See [review notes](review/STORE.md) for providers, shortcuts, QA and data practi
 
 [Qualification and release gates](review/QUALIFICATION.md) · [Reviewer guide and permission rationale](review/STORE.md) · [Privacy notice](review/PRIVACY.md) · [Manual testing](review/MANUAL.md) · [Extracted ZIP test log](review/TESTS.txt) · [Changed files](review/CHANGES.txt)
 
-This candidate retains optional Google Drive application-specific storage for the existing allowance ledger. The 0.1.18.40 shelf removes the Google card paragraph while retaining “Let's get connected!”, moves the explanation to the consent interaction, removes both Manifest UI cards, and collapses the Concurrency controls. Existing Manifest commands and stored rules remain intact. Source changes are in this branch. The receipt identifies the source commit. The prior ZIP remains in Git history. Do not release while qualification is incomplete.
+This candidate retains optional Google Drive application-specific storage for the existing allowance ledger. The 0.1.18.41 shelf removes the Google card paragraph while retaining “Let's get connected!”, opens Google authorization directly without a ReDown confirmation dialog, removes both Manifest UI cards, and collapses the Concurrency controls. The screenshot tagline is “Clickity, Clack!” Existing Manifest commands and stored rules remain intact. Source changes are in this branch. The receipt identifies the source commit. The prior ZIP remains in Git history. Do not release while qualification is incomplete.

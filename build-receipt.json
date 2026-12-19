@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "product": "ReDown",
-  "version": "0.1.18.40",
+  "version": "0.1.18.41",
   "extensionId": "ajppphdiamdobknpamcheohmdbdbeoal",
   "oauth": {
     "clientId": "763628402500-nnvp04squ9dfpbsvp64egvgkhddlb0ff.apps.googleusercontent.com",
@@ -12,8 +12,8 @@
     "keySha256": "09fff7380c3e1adf0c274e7c31314e0baba1cedd67f37b30fc64d5515b422943"
   },
   "git": {
-    "revision": "12c16b9ba1668b1c2ad3575da5708e49716e9852",
-    "tree": "e105466299683008fb0d18f5a6ce993fb23dbd80",
+    "revision": "1470eda40d5daff800c6212aa4ec150674686d0d",
+    "tree": "88f709fcd5c4085e3f87453a1d84e5e70561df6d",
     "dirty": false
   },
   "permissions": [
@@ -41,7 +41,7 @@
     "https://*.sharepoint-df.com/*",
     "https://*.my.microsoftpersonalcontent.com/*"
   ],
-  "membersSha256": "0256165b68121b51d42c45788405b74c6d55c2308bc7b1b2764364cd2f1c9a39",
+  "membersSha256": "8c9761daf0449cfcc9b4ecf7bd627d0db6b0498250784a99333fc1f4d1c651ea",
   "members": [
     {
       "path": "api.mjs",
@@ -287,7 +287,7 @@
       "path": "manifest.json",
       "mode": "0644",
       "bytes": 2597,
-      "sha256": "6d67251a8f8878b68a8ab6e1c11e4d6ac011c9b466dafae2b474ff634d8d9baa"
+      "sha256": "842f7d36c3a42d21517216e91f19af8ad2e96582741cebda126836f477f1ff9b"
     },
     {
       "path": "membership.mjs",
@@ -526,14 +526,14 @@
     {
       "path": "shelf.html",
       "mode": "0644",
-      "bytes": 16553,
-      "sha256": "d2a9eb952be98144257d9347d1a48d92f62480e3404139452ee9ae2712c54254"
+      "bytes": 16546,
+      "sha256": "64048f1e725b0b16bdebfdfcda723be6a9af5574aeb95e561d90e0e50544ab44"
     },
     {
       "path": "shelf.mjs",
       "mode": "0644",
-      "bytes": 26086,
-      "sha256": "03c327cf73a67545c8b1826b68901b9b8b02cefd68c3e94259b24fcd7d0feae3"
+      "bytes": 25791,
+      "sha256": "0944d9ee8a6e661a95922ae6f5babec154d534622ad335b7349773cc423fc914"
     },
     {
       "path": "source.mjs",
