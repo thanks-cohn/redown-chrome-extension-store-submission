@@ -1,4 +1,4 @@
-# ReDown · Store draft for 0.1.18.38
+# ReDown · Store draft for 0.1.18.39
 
 **Qualification pending.** The images in fixtures are Chromium renders of the packaged UI with simulated Chrome responses. Replace them with installed screenshots before listing. No credentials or user records are included.
 
@@ -50,7 +50,7 @@ The explicit HTTPS entries overlap the general HTTPS grant. The general grant al
 
 The existing Google client uses Chrome Identity. The drive.file scope is for app-authorized destinations, saves, delivery checks and visible recovery. The optional drive.appdata scope lets ReDown read, create and update its own allowance record outside the visible folder. It provides recovery when a visible ledger is changed or missing. It grants no general Drive browsing. No new Chrome permission or host is requested.
 
-In Providers read the explanation before connecting. Grant file access and decline the additional storage scope where Google offers granular selection. Verify a cloud save and unchanged access to Local. On an existing file-only connection use **Enable allowance recovery** to grant the additional scope without signing out. Use a disposable Google account allowed by the configured consent screen. After sync, reinstall in a separate clean profile and reconnect that account to check recovery. Log out and use Google Account connections to revoke access. See [manual checks](MANUAL.md) for expected counts and deletion controls.
+In Providers select Connect and read the short explanation in the confirmation dialog before proceeding to Google consent. Cancel closes the dialog without opening authorization. Grant file access and decline the additional storage scope where Google offers granular selection. Verify a cloud save and unchanged access to Local. On an existing file-only connection use **Enable allowance recovery** to grant the additional scope without signing out. Use a disposable Google account allowed by the configured consent screen. After sync, reinstall in a separate clean profile and reconnect that account to check recovery. Log out and use Google Account connections to revoke access. See [manual checks](MANUAL.md) for expected counts and deletion controls.
 
 Free review needs no purchase. Supply any restricted reviewer access only in the store's private review channel, with synthetic data, expiration and a recovery contact. Never share OAuth tokens, real licenses, customer files or personal accounts. If test assignment is unavailable, skip purchase and report the access gap. The QA and diagnostic tools are included in the candidate and must be disclosed to reviewers.
 

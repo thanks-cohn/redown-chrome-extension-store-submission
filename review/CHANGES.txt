@@ -1,32 +1,27 @@
+Changes from 3a16f8e8f5c1174708497244f5fc4cb22d305eff (0.1.18.38):
 M	README.md
-R099	ReDown-0.1.18.37-store.zip	ReDown-0.1.18.38-store.zip
+D	ReDown-0.1.18.38-store.zip
 M	SHA256SUMS
 M	build-receipt.json
-M	extension/api.mjs
-M	extension/google.mjs
 M	extension/manifest.json
-M	extension/notifications.mjs
-M	extension/rdata/controller.mjs
-M	extension/rdata/replicas.mjs
+M	extension/provider-messages.json
+M	extension/provider-messages.mjs
+M	extension/shelf.css
 M	extension/shelf.html
 M	extension/shelf.mjs
-M	extension/worker.mjs
 M	package-lock.json
 M	package.json
-A	review/CHANGES.txt
-A	review/MANUAL.md
-M	review/PRIVACY.md
-A	review/QUALIFICATION.md
+M	review/CHANGES.txt
+M	review/MANUAL.md
+M	review/QUALIFICATION.md
 M	review/STORE.md
-A	review/TESTS.txt
-A	review/audit.py
-M	src/api.mjs
-M	src/google.mjs
+M	review/TESTS.txt
 M	src/manifest.json
-M	src/notifications.mjs
-M	src/rdata/controller.mjs
-M	src/rdata/replicas.mjs
+M	src/provider-messages.json
+M	src/provider-messages.mjs
+M	src/shelf.css
 M	src/shelf.html
 M	src/shelf.mjs
-M	src/worker.mjs
-A	tests/appdata.test.mjs
+M	tests/provider-messages.test.mjs
+M	tests/release-polish.test.mjs
+LOCAL ONLY	ReDown-0.1.18.39-store.zip (verified, delivered separately; binary upload rejected)

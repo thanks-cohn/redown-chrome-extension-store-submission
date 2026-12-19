@@ -3,14 +3,12 @@ import { mountRates } from './rate-ui.mjs';
 import { mountReports } from './reports.mjs';
 import { presenter } from './notifications.mjs';
 import { apiVersion, commandRequest } from './api.mjs';
-import { manifestLimit } from './contract.mjs';
 import { loadProviderMessages, providerCondition, providerMessage } from './provider-messages.mjs';
 
 const providerMessages = await loadProviderMessages();
 
 const $ = id => document.getElementById(id);
 const expand = disclosures(document, chrome.storage);
-const panels = [...document.querySelectorAll('.manifest')];
 const notice = $('notice');
 const { notify, dismiss } = presenter(row => {
   notice.dataset.severity = row.severity;
@@ -139,38 +137,6 @@ async function request(operation, params = {}, console = false) {
 
 function explain(error) {
   return (errors[error.message] ?? error.message) + (error.field ? ' ' + error.field : '');
-}
-
-function renderManifests() {
-  for (const panel of panels) {
-    const kind = panel.dataset.kind;
-    const { revision, preview, undo, activeRules } = state.config[kind];
-    const assigned = state.assignments.map(item => item.shortcut).filter(Boolean);
-    const haveDestinations = (kind === 'menu' ? state.positions : state.screenshotPositions).some(row => row.enabled && row.ready);
-    const host = kind === 'menu' ? state.menuReady ? 'Ready · Chrome acknowledged' :
-      haveDestinations ? 'Awaiting Chrome menu acknowledgment' : 'No enabled destinations are ready'
-      : !assigned.length ? 'Assign a Chrome shortcut'
-        : state.config.screenshot.providerDefaults && !haveDestinations ? 'No enabled destinations are ready'
-          : !state.config.screenshot.providerDefaults ? activeRules + ' active rules · ' + assigned.join(' or ') : 'Ready · ' + assigned.join(' or ');
-    const config = state.config[kind];
-    const witness = kind === 'screenshot' ? 'Choices ' + config.choiceRevision :
-      'Native ' + (config.topology === null ? 'pending' : config.topology.join(',') || 'empty');
-    $(kind + '-status').textContent = host + ' · ' + witness + ' · revision ' + revision;
-    const draft = panel.querySelector('.draft');
-    draft.hidden = !preview;
-    if (preview) {
-      const expired = preview.expires < Date.now();
-      const description = expired ? 'Preview expired. Choose the file again.'
-        : preview.ready && !preview.unavailable.length ? 'Ready to apply to revision ' + preview.revision + '.'
-          : (preview.ready ? 'Available settings can be applied. Inactive here: ' : 'Staged for export. Unavailable here: ') + preview.unavailable.slice(0, 4).join(', ') +
-            (preview.unavailable.length > 4 ? ' and ' + (preview.unavailable.length - 4) + ' more.' : '.');
-      panel.querySelector('.preview-status').textContent = description +
-        (preview.inactive.length ? ' Inactive preferences are preserved in export.' : '');
-      panel.querySelector('[data-action="apply"]').hidden = !preview.ready || expired;
-      panel.querySelector('[data-action="apply"]').textContent = preview.unavailable.length ? 'Apply available settings' : 'Apply preview';
-    }
-    panel.querySelector('.undo').hidden = !undo;
-  }
 }
 
 function renderActivity() {
@@ -316,7 +282,6 @@ async function refresh() {
   if (sequence !== refreshSequence) return;
   state = observed;
   $('version').textContent = state.version;
-  renderManifests();
   renderActivity();
   renderProviders();
   renderLoading();
@@ -354,58 +319,6 @@ async function perform(work, action) {
   } finally {
     busy = false;
     renderLoading();
-  }
-}
-
-function downloadManifest(kind, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'redown-' + kind + '.json';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-for (const panel of panels) {
-  const kind = panel.dataset.kind;
-  const input = $(kind + '-file');
-  const picker = panel.querySelector('[data-picker]');
-  picker.addEventListener('click', () => input.click());
-  input.addEventListener('change', () => {
-    const file = input.files[0];
-    input.value = '';
-    if (!file) return;
-    $(kind + '-selected').textContent = file.name;
-    void perform(async () => {
-      if (file.size > manifestLimit) throw Error('MANIFEST_SIZE');
-      let text;
-      try { text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await file.arrayBuffer()); }
-      catch { throw Error('MANIFEST_INVALID'); }
-      const preview = await request('manifest.preview', { kind, text });
-      await refresh();
-      report('manifest.preview');
-      panel.querySelector('[data-action="' + (preview.ready ? 'apply' : 'discard') + '"]').focus();
-    }, 'manifest.preview');
-  });
-  for (const button of panel.querySelectorAll('[data-action]')) {
-    button.addEventListener('click', () => void perform(async () => {
-      const action = button.dataset.action;
-      if (action === 'export' || action === 'export-staged') {
-        const result = await request('manifest.export', { kind, view: action === 'export' ? 'active' : 'staged' });
-        downloadManifest(kind, result.text);
-        report('manifest.export', result);
-        return;
-      }
-      const row = state.config[kind];
-      const target = action === 'undo' ? row.undo : row.preview?.id;
-      if (!target) return;
-      const receipt = await request('manifest.' + action, { kind, target, revision: row.revision,
-        ...(action === 'apply' && row.preview?.unavailable.length && { allowPartial: true }),
-        ...(action === 'discard' ? {} : { confirmed: true }) });
-      await refresh();
-      report('manifest.' + action, receipt);
-      picker.focus();
-    }));
   }
 }
 
@@ -479,6 +392,8 @@ for (const id of ['connect', 'drive-allowance', 'prepare-folder', 'dropbox-conne
       id === 'onedrive-connect' ? (state?.onedrive.state === 'connected' ? 'onedrive.disconnect' : 'onedrive.connect') :
       id === 'prepare-folder' ? 'google.folder' :
       state?.google.state === 'connected' ? 'google.disconnect' : 'google.connect';
+    if ((action === 'google.connect' || action === 'google.allowance') &&
+        !confirm('ReDown can use optional Google Drive app storage to recover your Free allowance across providers after reinstall. You can decline this permission in Google and still save. Continue to Google?')) return;
     const started = Date.now();
     connectionBusy = true;
     button.disabled = true;

@@ -35,10 +35,9 @@
       <div class="heading">
         <span class="logo drive-icon" aria-hidden="true"><img src="provider-logos/google-drive.svg" alt=""></span>
         <div class="provider-copy"><h2>Google Drive</h2><span class="state" id="drive-state">Not connected</span></div>
-        <button class="action" id="connect" aria-describedby="drive-disclosure" type="button">Connect</button>
+        <button class="action" id="connect" type="button">Connect</button>
       </div>
-      <p class="subtle" id="drive-disclosure">ReDown uses optional application-specific Google Drive storage to maintain and recover your Free allowance across providers, even after reinstall. You can decline and still save.</p>
-      <button id="drive-allowance" aria-describedby="drive-disclosure" type="button" hidden>Enable allowance recovery</button>
+      <button id="drive-allowance" type="button" hidden>Enable allowance recovery</button>
       <p class="subtle" role="status" id="drive-note"></p>
       <p class="provider-diagnostic" id="drive-diagnostic" hidden></p>
       <button type="button" id="prepare-folder" hidden>Retry folder preparation</button>
@@ -116,21 +115,6 @@
         <p class="subtle" id="capture-keys"></p>
         <button type="button" class="setting-button" id="capture-shortcuts">Assign shortcuts <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
       </article>
-      <div class="manifest" data-kind="screenshot">
-        <div class="setting-heading"><span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="m7 6 2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></svg></span><h3>Screenshot Manifest</h3></div>
-        <input id="screenshot-file" type="file" hidden accept=".json,application/json" aria-label="Screenshot Manifest"><button type="button" class="setting-button" data-picker="screenshot-file">Upload Manifest <small>JSON</small></button><p class="subtle" id="screenshot-selected" aria-live="polite"></p>
-        <p class="subtle" id="screenshot-status">Checking</p>
-        <div class="draft" hidden>
-          <p class="preview-status"></p>
-          <div class="controls">
-            <button type="button" data-action="apply">Apply preview</button>
-            <button type="button" data-action="discard">Discard</button>
-            <button type="button" data-action="export-staged">Export preview</button>
-          </div>
-        </div>
-        <button type="button" class="undo" data-action="undo" hidden>Undo Screenshot import</button>
-        <button type="button" data-action="export">Export active</button>
-      </div>
     </div>
   </section>
   <section id="settings" class="page" role="tabpanel" aria-labelledby="t-settings" hidden>
@@ -158,28 +142,13 @@
         </fieldset>
         <p class="subtle selection-status" role="status"></p>
       </article>
-      <div class="manifest" data-kind="menu">
-        <div class="setting-heading"><span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>Right-Click Manifest</h3></div>
-        <input id="menu-file" type="file" hidden accept=".json,application/json" aria-label="Right-Click Manifest"><button type="button" class="setting-button" data-picker="menu-file">Upload Manifest <small>JSON</small></button><p class="subtle" id="menu-selected" aria-live="polite"></p>
-        <p class="subtle" id="menu-status">Checking</p>
-        <div class="draft" hidden>
-          <p class="preview-status"></p>
-          <div class="controls">
-            <button type="button" data-action="apply">Apply preview</button>
-            <button type="button" data-action="discard">Discard</button>
-            <button type="button" data-action="export-staged">Export preview</button>
-          </div>
-        </div>
-        <button type="button" class="undo" data-action="undo" hidden>Undo Right-Click import</button>
-        <button type="button" data-action="export">Export active</button>
-      </div>
 
       <article class="setting-card shortcuts">
         <div class="setting-heading"><span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 12h1m3 0h1m3 0h1m3 0h1M8 16h8"/></svg></span><h3>Chrome Shortcuts</h3></div>
         <button type="button" class="setting-button" id="shortcuts">Assign shortcuts <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
         <p id="assignments" class="subtle"></p><p id="settings-key" class="subtle"></p>
       </article>
-      <article class="setting-card" id="concurrency"><h3>Concurrency</h3><p>Fixed windows begin at first use and reset on worker restart. Pending work continues.</p></article>
+      <details class="setting-card concurrency-card"><summary>Concurrency</summary><div id="concurrency"><p class="subtle">Fixed windows begin at first use and reset on worker restart. Pending work continues.</p></div></details>
       <div id="support-tools" class="settings-stack" hidden>
       <article class="setting-card debug-card">
         <label class="debug-control"><span class="setting-icon" aria-hidden="true">›_</span><strong>Debug Mode</strong><input type="checkbox" id="debug-mode" aria-controls="advanced-tools"></label>

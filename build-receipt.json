@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "product": "ReDown",
-  "version": "0.1.18.38",
+  "version": "0.1.18.39",
   "extensionId": "ajppphdiamdobknpamcheohmdbdbeoal",
   "oauth": {
     "clientId": "763628402500-nnvp04squ9dfpbsvp64egvgkhddlb0ff.apps.googleusercontent.com",
@@ -12,8 +12,8 @@
     "keySha256": "09fff7380c3e1adf0c274e7c31314e0baba1cedd67f37b30fc64d5515b422943"
   },
   "git": {
-    "revision": "a4d544f29fc5bb1c2ba67064179ae3f5b40d5356",
-    "tree": "cbcb1ac33ed4fb61af3928bb036ee5e81420b9af",
+    "revision": "c44eac25f7e66e272748f57dde15d46aa699938b",
+    "tree": "44a8f9bda0a1fe3c6bd95365dc48b8c75fd787ac",
     "dirty": false
   },
   "permissions": [
@@ -41,7 +41,7 @@
     "https://*.sharepoint-df.com/*",
     "https://*.my.microsoftpersonalcontent.com/*"
   ],
-  "membersSha256": "162a3997a1bbc0bfb299df93e186c4670bae0e5e38e383b0663767f75759ad2a",
+  "membersSha256": "6c83fa5851d34d569eaaa2036ffc253d64777b3f10632b57e9a8451e5f42801f",
   "members": [
     {
       "path": "api.mjs",
@@ -287,7 +287,7 @@
       "path": "manifest.json",
       "mode": "0644",
       "bytes": 2597,
-      "sha256": "02b191266cfdcb51f39ef0cbb4a3f75e5e6e5c8b96a2403d44e2bd4f1ca63e1a"
+      "sha256": "20877dd36309d60d652af019a71ad6d2895a0230abce3ca6a0bdcdb56408b401"
     },
     {
       "path": "membership.mjs",
@@ -418,14 +418,14 @@
     {
       "path": "provider-messages.json",
       "mode": "0644",
-      "bytes": 1047,
-      "sha256": "dbc33b4031edc9f141e22c76d927d15688980ecbaa3577b951132c2b583f8fd6"
+      "bytes": 1027,
+      "sha256": "91f14e938378dc51fb4db16c6fd5d1a0abe4f4bd7d1cfdbd487cd3b2a782679c"
     },
     {
       "path": "provider-messages.mjs",
       "mode": "0644",
-      "bytes": 1573,
-      "sha256": "c88274638714a1864d9f014cf1e1103486faf1dfda5414e6b71fa392a8992927"
+      "bytes": 1688,
+      "sha256": "9b3e2968231cfe1a6d669a2250a6635cea9d6094967b0c613d4fa8b871a87e9b"
     },
     {
       "path": "public-address.mjs",
@@ -520,20 +520,20 @@
     {
       "path": "shelf.css",
       "mode": "0644",
-      "bytes": 20853,
-      "sha256": "e0d750bebd1bd6fd910fe3712485086bfca2df9f7517839d28ee789848e87273"
+      "bytes": 21625,
+      "sha256": "194b1989b22e4ed7ea4ad62612e34ae7eba5e5d2536520bce8eced3375c8773c"
     },
     {
       "path": "shelf.html",
       "mode": "0644",
-      "bytes": 19243,
-      "sha256": "fe0bb516fe800124c6f5e873616d47185a8290c30c21b1269e1e2705bce79e8a"
+      "bytes": 16553,
+      "sha256": "d2a9eb952be98144257d9347d1a48d92f62480e3404139452ee9ae2712c54254"
     },
     {
       "path": "shelf.mjs",
       "mode": "0644",
-      "bytes": 30387,
-      "sha256": "0cb2567b15d8dfdbb8b3c867738239fb0db11b94fee009cae9b26cb06626cc2d"
+      "bytes": 26086,
+      "sha256": "03c327cf73a67545c8b1826b68901b9b8b02cefd68c3e94259b24fcd7d0feae3"
     },
     {
       "path": "source.mjs",
