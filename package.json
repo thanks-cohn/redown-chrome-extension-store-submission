@@ -1,1 +1,1 @@
-{"name":"redown-mini","private":true,"version":"0.1.18-40","scripts":{"test":"node --test tests/*.mjs"},"devDependencies":{"fake-indexeddb":"6.2.5"}}
+{"name":"redown-mini","private":true,"version":"0.1.18-41","scripts":{"test":"node --test tests/*.mjs"},"devDependencies":{"fake-indexeddb":"6.2.5"}}

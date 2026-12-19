@@ -392,8 +392,6 @@ for (const id of ['connect', 'drive-allowance', 'prepare-folder', 'dropbox-conne
       id === 'onedrive-connect' ? (state?.onedrive.state === 'connected' ? 'onedrive.disconnect' : 'onedrive.connect') :
       id === 'prepare-folder' ? 'google.folder' :
       state?.google.state === 'connected' ? 'google.disconnect' : 'google.connect';
-    if ((action === 'google.connect' || action === 'google.allowance') &&
-        !confirm('ReDown can use optional Google Drive app storage to recover your Free allowance across providers after reinstall. You can decline this permission in Google and still save. Continue to Google?')) return;
     const started = Date.now();
     connectionBusy = true;
     button.disabled = true;
