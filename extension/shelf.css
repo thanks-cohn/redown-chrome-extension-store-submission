@@ -331,3 +331,11 @@ dialog#allowance-panel::backdrop {background:transparent}
 .concurrency-card[open] > summary::after { transform:rotate(225deg); margin-bottom:0 }
 .concurrency-card[open] > summary { border-bottom:1px solid currentColor; padding-bottom:8px; margin-bottom:8px }
 .concurrency-card .rate { border-radius:8px }
+
+
+/* Compact mouse cue, matching the simple keyboard cue on Screenshots. */
+.mouse-hint { display:flex; flex-direction:column; align-items:center; gap:6px }
+.mouse-hint-icon { position:relative; display:block; width:40px; height:52px; border:2px solid var(--ink); border-radius:18px 18px 19px 19px; background:var(--paper); box-shadow:0 3px var(--ink); overflow:hidden }
+.mouse-hint-icon::before { content:""; position:absolute; top:0; right:0; width:50%; height:44%; background:#78cfaa }
+.mouse-hint-icon::after { content:""; position:absolute; left:0; right:0; top:44%; border-top:2px solid var(--ink) }
+.mouse-hint-icon > span { position:absolute; top:0; left:50%; height:44%; width:2px; background:var(--ink); transform:translateX(-50%); z-index:1 }

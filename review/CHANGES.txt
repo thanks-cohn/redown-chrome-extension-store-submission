@@ -1,10 +1,10 @@
-Changes from 728c20dd636429b0001dff9427db73cb389f4572 (0.1.18.40):
+Changes from b4891822546a67ba7c2ec32106cbac48692d2eaf (0.1.18.41):
 M	README.md
 M	SHA256SUMS
 M	build-receipt.json
 M	extension/manifest.json
+M	extension/shelf.css
 M	extension/shelf.html
-M	extension/shelf.mjs
 M	package-lock.json
 M	package.json
 M	review/CHANGES.txt
@@ -13,7 +13,7 @@ M	review/QUALIFICATION.md
 M	review/STORE.md
 M	review/TESTS.txt
 M	src/manifest.json
+M	src/shelf.css
 M	src/shelf.html
-M	src/shelf.mjs
 M	tests/release-polish.test.mjs
-LOCAL ONLY	ReDown-0.1.18.41-store.zip (verified, delivered separately; GitHub binary transport limitation)
+LOCAL ONLY	ReDown-0.1.18.42-store.zip (verified, delivered separately; GitHub binary transport limitation)
