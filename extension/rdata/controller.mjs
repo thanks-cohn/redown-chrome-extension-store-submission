@@ -90,6 +90,19 @@ export function applyTransition(state, proof) {
 
 export function controller({providers,storage,access=cachedAccess,commit=transact,notify=signal,verifiedTime=()=>undefined,report=()=>{}}) {
   let active, again = false;
+  const drive = providers.find(p=>p.appReplica);
+  const session = () => drive?.allowanceSession();
+  let recovered;
+  // A restored connection can appear after the first local transaction.
+  // Recheck the generation inside the IndexedDB reducer as well.
+  async function discoverAllowance() {
+    if (drive?.status().state==='connecting') await drive.restore().catch(()=>{});
+    if (session() !== undefined && recovered !== session()) await (active || schedule());
+  }
+  function requireRecovery(state) {
+    if (session() !== undefined && (session() !== recovered || state.appPending))
+      throw Error('RECOVERY_PENDING');
+  }
   // Internal diagnostics only; no IDs, paths, payloads, or tokens.
   function observed(stage,error) {
     const code = error?.code ?? error?.message;
@@ -124,10 +137,14 @@ export function controller({providers,storage,access=cachedAccess,commit=transac
     return result.value;
   }
   function readSnapshot() {
-    return transaction(s => ({provisional:s.provisional,pools:Object.fromEntries(POOLS.map(k =>
-      [k,{available:available(s.record,k),pending:s.record.pools[k].pending.length}]))}));
+    return transaction(s => {
+      requireRecovery(s);
+      return {provisional:s.provisional,pools:Object.fromEntries(POOLS.map(k =>
+        [k,{available:available(s.record,k),pending:s.record.pools[k].pending.length}]))};
+    });
   }
   async function snapshot() {
+    await discoverAllowance();
     const first = await readSnapshot();
     // Once a connected replica is being discovered, do not publish the fresh
     // local balance as if recovery already completed. Offline/failure still
@@ -139,7 +156,9 @@ export function controller({providers,storage,access=cachedAccess,commit=transac
   async function reservePlan(outputs,kind) {
     if (await access() === 'paid') return null;
     try {
+      await discoverAllowance();
       const result = await transaction(s => {
+        requireRecovery(s);
         const now = verifiedTime() || iso();
         // A local clock jump alone cannot grant a new month.
         const stamp = now < s.record.updated || now >= s.record.nextReset ? s.record.updated : now;
@@ -180,37 +199,74 @@ export function controller({providers,storage,access=cachedAccess,commit=transac
       });
     }
     const copies = [];
-    let failed = false;
-    for (const provider of providers) {
+    const epoch = session();
+    const app = epoch === undefined ? null : {
+      status:drive.status, replica:drive.appReplica
+    };
+    let failed = false, appRead = false, appPresent = false;
+    if (app) {
+      recovered = undefined;
+      if (!damaged) await transaction(s => {
+        if (s.provisional) s.appPending = true;
+      });
+    }
+    for (const provider of app ? [app,...providers] : providers) {
       if (provider.status().state !== 'connected') continue;
       await free();
       try {
-        const copy = await provider.replica(free);
+        const source = await provider.replica(free);
         await free();
-        const remote = copy.bytes && codec.decode(copy.bytes).record;
-        await transaction(s => {
-          if (remote) {
-            merge(s,remote,copy.time);
-            s.known[copy.key] = copy.id;
-            replay(s);
-          } else if (s.known[copy.key]) throw Error('REPLICA_REMOVED');
-        },copy.time,remote);
-        damaged = false;
-        copies.push({copy,provider});
-      } catch (error) { failed = true; observed("replica-read",error); }
+        let complete = source.complete;
+        for (const copy of source.evidence ?? [source]) {
+          try {
+            const remote = copy.bytes && codec.decode(copy.bytes).record;
+            await transaction(s => {
+              source.checkSession?.();
+              if (remote) {
+                merge(s,remote,copy.time);
+                if (!source.evidence) s.known[copy.key] = copy.id;
+                else s.known[copy.key] = true;
+                replay(s);
+              } else if (s.known[copy.key]) throw Error('REPLICA_REMOVED');
+            },copy.time,remote);
+            damaged = false;
+          } catch (error) {
+            if (!source.evidence) throw error;
+            complete = false;
+            observed('replica-read',error);
+          }
+        }
+        if (source.evidence) {
+          if (provider===app && complete) appRead = appPresent = true;
+          throw Error('REPLICA_DUPLICATE');
+        }
+        if (provider===app) {
+          appRead = true;
+          appPresent = Boolean(source.bytes);
+        }
+        copies.push({copy:source,provider});
+      } catch (error) { failed = true; observed(provider===app?'appdata-read':'replica-read',error); }
     }
-    if (!copies.length || damaged) return;
+    if (damaged || epoch !== session()) return;
     const record = await transaction(s => {
-      if (!failed) s.provisional = false;
+      if (epoch !== session()) throw Error('GOOGLE_AUTH_CHANGED');
+      if (appRead && (appPresent || !failed)) delete s.appPending;
+      if (copies.length && !failed) s.provisional = false;
+      if (app && s.appPending) return;
       return s.record;
     });
+    recovered = epoch;
+    if (!copies.length || !record) return;
     const bytes = codec.encode(record, JSON_V1);
     for (const {copy,provider} of copies) {
       await free();
       try {
+        if (epoch !== session()) return;
+        // Never seed an empty private ledger from incomplete discovery.
+        if (provider===app && !copy.bytes && failed) continue;
         if (copy.bytes && bytes.length === copy.bytes.length && bytes.every((b,i)=>b===copy.bytes[i])) continue;
         const id = await copy.write(bytes);
-        await transaction(s => { s.known[copy.key] = id; });
+        await transaction(s => { copy.checkSession?.(); s.known[copy.key] = id; });
         await free();
         const verified = await provider.replica(free);
         if (verified.key!==copy.key || verified.id!==id || verified.bytes?.length!==bytes.length ||

@@ -35,6 +35,8 @@ export const rules = [
   rule('login-folder', { type: 'google.connect', folderError: true }, 'Drive connected. Retry folder setup in Providers.', 'warning'),
   rule('folder-failed', { folderError: true }, 'Cloud folder unavailable. Retry in Providers.', 'warning'),
   rule('menu-pending', { menuReady: false }, 'Setting saved. Refresh History to retry the Chrome menu.', 'warning'),
+  rule('allowance-enabled', { type: 'google.allowance' }, 'Drive allowance recovery enabled.'),
+  rule('allowance-declined', { type: 'error', action: 'google.allowance' }, 'Allowance recovery unavailable. Check Drive permissions.', 'warning'),
   rule('login', { type: 'google.connect' }, 'Google Drive connected.'),
   rule('logout', { type: 'google.disconnect' }, 'Google Drive disconnected.', 'info'),
   rule('folder', { type: 'google.folder' }, 'Drive folder ready.'),

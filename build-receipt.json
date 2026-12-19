@@ -1,18 +1,19 @@
 {
   "schemaVersion": 1,
   "product": "ReDown",
-  "version": "0.1.18.37",
+  "version": "0.1.18.38",
   "extensionId": "ajppphdiamdobknpamcheohmdbdbeoal",
   "oauth": {
     "clientId": "763628402500-nnvp04squ9dfpbsvp64egvgkhddlb0ff.apps.googleusercontent.com",
     "scopes": [
-      "https://www.googleapis.com/auth/drive.file"
+      "https://www.googleapis.com/auth/drive.file",
+      "https://www.googleapis.com/auth/drive.appdata"
     ],
     "keySha256": "09fff7380c3e1adf0c274e7c31314e0baba1cedd67f37b30fc64d5515b422943"
   },
   "git": {
-    "revision": "42f52b11c94b446944cede9ba19548e25a5efbca",
-    "tree": "16186091f1175cd8e3e39a1ae542cf7753d43f40",
+    "revision": "a4d544f29fc5bb1c2ba67064179ae3f5b40d5356",
+    "tree": "cbcb1ac33ed4fb61af3928bb036ee5e81420b9af",
     "dirty": false
   },
   "permissions": [
@@ -40,13 +41,13 @@
     "https://*.sharepoint-df.com/*",
     "https://*.my.microsoftpersonalcontent.com/*"
   ],
-  "membersSha256": "af54452322029e993c852f70674706f25a3e09301cab268f7517677ba91fdc28",
+  "membersSha256": "162a3997a1bbc0bfb299df93e186c4670bae0e5e38e383b0663767f75759ad2a",
   "members": [
     {
       "path": "api.mjs",
       "mode": "0644",
-      "bytes": 22678,
-      "sha256": "2479278685c572722a17bf44822c7f774047c0691ea86404aca3f29abe23659b"
+      "bytes": 22943,
+      "sha256": "9422bf7f93a7b2ee802bf85a6083e46af02acaf2ad1bf98c5e6f8a1fb6e4ce73"
     },
     {
       "path": "artwork/license/cluddy-icon.png",
@@ -195,8 +196,8 @@
     {
       "path": "google.mjs",
       "mode": "0644",
-      "bytes": 25050,
-      "sha256": "09d487fa1436b5f4f992b7ed7d035db4c6be4bd48a6ed9a95d75b229521ee33f"
+      "bytes": 27776,
+      "sha256": "dabfeb6bb6a695c55ee51d0f5f7109152043862a813d6c3bc31c694bdd4d4a3e"
     },
     {
       "path": "icon.png",
@@ -285,8 +286,8 @@
     {
       "path": "manifest.json",
       "mode": "0644",
-      "bytes": 2542,
-      "sha256": "0811e2a3ddf56a281ecddf524f8a176701bfee624e81f0e1b309b23213c0be22"
+      "bytes": 2597,
+      "sha256": "02b191266cfdcb51f39ef0cbb4a3f75e5e6e5c8b96a2403d44e2bd4f1ca63e1a"
     },
     {
       "path": "membership.mjs",
@@ -309,8 +310,8 @@
     {
       "path": "notifications.mjs",
       "mode": "0644",
-      "bytes": 6837,
-      "sha256": "9d3f9ec7059f9ad443364a7af1d6fe8911affb49de8609eb8576b6ff1d12439e"
+      "bytes": 7081,
+      "sha256": "2a01550d62e3f68401f31df078cab14cd6388615e730fdc959452a7743db60eb"
     },
     {
       "path": "observation-ui.mjs",
@@ -465,14 +466,14 @@
     {
       "path": "rdata/controller.mjs",
       "mode": "0644",
-      "bytes": 9938,
-      "sha256": "8605144082a4173b1adfd98351e3aba69cc819b9db0aa63fda237755452b7fc9"
+      "bytes": 12260,
+      "sha256": "fe0d329d4baea51d64ab255486d37e3e399c8bf45341a67f972df47f2d7f707e"
     },
     {
       "path": "rdata/replicas.mjs",
       "mode": "0644",
-      "bytes": 5622,
-      "sha256": "188a1f230c085f3174d50a3e2cb72ec01500fb237149d5f23d90d1df52480e88"
+      "bytes": 7153,
+      "sha256": "3724141b2e431ac151ed2d7a33ba9f524e88ea39d985bb9b881ac4f9d4066355"
     },
     {
       "path": "rdata/store.mjs",
@@ -525,14 +526,14 @@
     {
       "path": "shelf.html",
       "mode": "0644",
-      "bytes": 18827,
-      "sha256": "6c71eb07fd954ac6ca0e21c01197411af21fdff63252a01d73054c4e739c5743"
+      "bytes": 19243,
+      "sha256": "fe0bb516fe800124c6f5e873616d47185a8290c30c21b1269e1e2705bce79e8a"
     },
     {
       "path": "shelf.mjs",
       "mode": "0644",
-      "bytes": 30252,
-      "sha256": "4c36fea97626ddbdc084a0bbb11d0452adc26dd4d0b8c125ef770e6a3ca65a37"
+      "bytes": 30387,
+      "sha256": "0cb2567b15d8dfdbb8b3c867738239fb0db11b94fee009cae9b26cb06626cc2d"
     },
     {
       "path": "source.mjs",
@@ -573,8 +574,8 @@
     {
       "path": "worker.mjs",
       "mode": "0644",
-      "bytes": 18923,
-      "sha256": "ebd0b475df5aa8c55d42a8242febc9416bad070d7d85273110f7bf97ba26d8cc"
+      "bytes": 18953,
+      "sha256": "7d4ffb53d18c3eaff141dcccb65e3881eefd52031ffc6d6bb499d29bf38a235e"
     }
   ]
 }

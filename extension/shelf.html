@@ -35,8 +35,10 @@
       <div class="heading">
         <span class="logo drive-icon" aria-hidden="true"><img src="provider-logos/google-drive.svg" alt=""></span>
         <div class="provider-copy"><h2>Google Drive</h2><span class="state" id="drive-state">Not connected</span></div>
-        <button class="action" id="connect" type="button">Connect</button>
+        <button class="action" id="connect" aria-describedby="drive-disclosure" type="button">Connect</button>
       </div>
+      <p class="subtle" id="drive-disclosure">ReDown uses optional application-specific Google Drive storage to maintain and recover your Free allowance across providers, even after reinstall. You can decline and still save.</p>
+      <button id="drive-allowance" aria-describedby="drive-disclosure" type="button" hidden>Enable allowance recovery</button>
       <p class="subtle" role="status" id="drive-note"></p>
       <p class="provider-diagnostic" id="drive-diagnostic" hidden></p>
       <button type="button" id="prepare-folder" hidden>Retry folder preparation</button>
@@ -207,7 +209,7 @@
           <strong>Advanced Commands — limited access</strong>
           <p>These tools support ReDown’s saving, configuration and diagnostics. Only documented commands are accepted.</p>
           <p>No arbitrary code, shell commands, unrestricted network requests or access to OAuth tokens. Commands cannot bypass user consent, permissions or confirmation. Diagnostic output excludes credentials and private payloads.</p>
-          <p>Google Drive access is limited to files authorized for ReDown. Debug Mode does not grant additional permissions.</p>
+          <p>Drive access covers authorized files and optional application-specific allowance data. Debug Mode does not grant additional permissions.</p>
         </div>
         <details id="console" class="advanced">
           <summary>Advanced Commands</summary>

@@ -50,7 +50,8 @@ const operations = {
   'onedrive.connect': ['write', { confirmed: choice(true) }, ['confirmed'], 'Authorize OneDrive through Chrome.'],
   'onedrive.disconnect': ['write', { confirmed: choice(true) }, ['confirmed'], 'Forget the OneDrive session.'],
   'onedrive.folder': ['write', { confirmed: choice(true) }, ['confirmed'], 'Verify the OneDrive ReDown folder.'],
-  'google.connect': ['write', { confirmed: choice(true) }, ['confirmed'], 'Start Chrome-owned consent for Google Drive.'],
+  'google.allowance': ['write', { confirmed: choice(true) }, ['confirmed'], 'Allow application-specific Drive storage for Free allowance recovery.'],
+  'google.connect': ['write', { confirmed: choice(true) }, ['confirmed'], 'Authorize Drive saves and optional application-specific storage for Free allowance recovery.'],
   'google.disconnect': ['write', { confirmed: choice(true) }, ['confirmed'], 'Disconnect the current authorization.'],
   'google.folder': ['write', { confirmed: choice(true) }, ['confirmed'], 'Prepare or reconcile the exact managed folder.'],
   'shortcuts.open': ['write', { confirmed: choice(true) }, ['confirmed'], 'Open Chrome shortcut assignment.'],
@@ -288,6 +289,7 @@ export function createApi({ config, menu, assignments, operations: journal, vers
     },
     'onedrive.disconnect': () => changeConnection('disconnect',onedrive),
     'onedrive.folder': async () => { await changeConnection('prepareFolder',onedrive); return onedrive.status(); },
+    'google.allowance': () => changeConnection('enableAllowance'),
     'google.connect': async () => {
       await changeConnection('connect');
       const folderError = await config.read().then(prepareSelectedFolder, () => 'CONFIG_UNAVAILABLE');

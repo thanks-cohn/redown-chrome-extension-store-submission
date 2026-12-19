@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ReDown",
   "description": "Save selected files and visible-tab screenshots to Local, Google Drive, Dropbox or OneDrive.",
-  "version": "0.1.18.37",
+  "version": "0.1.18.38",
   "minimum_chrome_version": "116",
   "incognito": "not_allowed",
   "icons": {
@@ -78,7 +78,8 @@
   "oauth2": {
     "client_id": "763628402500-nnvp04squ9dfpbsvp64egvgkhddlb0ff.apps.googleusercontent.com",
     "scopes": [
-      "https://www.googleapis.com/auth/drive.file"
+      "https://www.googleapis.com/auth/drive.file",
+      "https://www.googleapis.com/auth/drive.appdata"
     ]
   }
 }

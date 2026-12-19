@@ -40,7 +40,7 @@ with ZipFile(root/filename) as archive:
             for ref in re.findall(patterns[suffix],content):
                 if ref.startswith(('https://','#')) and suffix=='.html':
                     continue
-                assets.add(posixpath.normpath(posixpath.join(posixpath.dirname(name),ref)))
+                assets.add(posixpath.normpath(posixpath.join(posixpath.dirname(name),ref.split('?')[0].split('#')[0])))
     if assets-names:
         raise ValueError(sorted(assets-names))
     print(filename,digest,extension_id,manifest['version'])
